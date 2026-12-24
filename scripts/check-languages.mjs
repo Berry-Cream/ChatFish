@@ -26,10 +26,25 @@ const docs = [...guides, 'FILES', 'WELCOME-AGENTS', 'CONTRIBUTING', 'CREDITS', '
   ...catalog.skills.map(s => s.path + '/SKILL'),
   ...catalog.plugins.map(p => p.path + '/README')];
 
+// A mismatched delimiter line makes GitHub render the entire table as prose.
+function checkTables(file, body) {
+  const lines = body.split('\n');
+  const width = line => line.split(/(?<!\\)\|/).length - 2;
+  for (const [i, line] of lines.entries()) {
+    if (!/^\|(?: *:?-+:? *\|)+\s*$/.test(line)) continue;
+    const cols = width(line);
+    assert.equal(width(lines[i - 1]), cols, file + ' table header above line ' + (i + 1));
+    for (let j = i + 1; lines[j]?.startsWith('|'); j++) {
+      assert.equal(width(lines[j]), cols, file + ' table row ' + (j + 1));
+    }
+  }
+}
+
 for (const stem of docs) {
   for (const lang of languages) {
     const file = page(stem, lang);
     const body = read(file);
+    checkTables(file, body);
     const links = [...body.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]);
     for (const target of languages.filter(other => other !== lang)) {
       assert(links.includes(path.basename(page(stem, target))), 'Missing language link in ' + file);

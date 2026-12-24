@@ -57,7 +57,7 @@ node --test plugins/thread-focus/test.mjs
 Each link opens a working example, permission details and instructions for installing and removing just that folder. Use an existing DSH profile with its tools service. No plugin requires ChatGPT or a second model. The host may include tool inputs and results in its model context.
 
 | Plugin | Purpose | Storage |
-|---|---|
+|---|---|---|
 | [Thread focus](plugins/thread-focus/README.md) | Follow an explicit reply chain and identify participants. | None |
 | [Interest filter](plugins/interest-filter/README.md) | Compare words with positive and negative examples. | None |
 | [Plan and memo review](plugins/plan-review/README.md) | Check a plan or memo against timing, human messages and prior attempts. No scheduler. | None |
@@ -93,6 +93,6 @@ Read [how to choose an action](decisions/README.md), [57 reference actions](deci
 
 ## Preview and license
 
-**0.1.0-rc.4** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
+**0.1.0-rc.5** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
 
 New code and documentation use the source-available [MIT + NO CLAUDE 1.0](LICENSE) license (`LicenseRef-MITNC-1.0`). See [The Shop’s guidance](https://github.com/the-shop/mitnc). Material in the [initial commit](LICENSE.initial-MIT) retains its original MIT license. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI is installed separately under its own license.

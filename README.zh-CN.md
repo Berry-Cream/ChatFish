@@ -57,7 +57,7 @@ node --test plugins/thread-focus/test.mjs
 每个链接都包含示例、权限、单独安装和卸载说明。使用已有的 DSH 配置及工具服务。所有插件都能在没有 ChatGPT 或第二个模型时运行。宿主可能把工具输入和结果放进模型上下文。
 
 | 插件 | 用途 | 存储 |
-|---|---|
+|---|---|---|
 | [群聊话题定位](plugins/thread-focus/README.zh-CN.md) | 按明确引用追踪话题和参与人。 | 无 |
 | [兴趣筛选](plugins/interest-filter/README.zh-CN.md) | 把用词与正反例对照，列出依据。 | 无 |
 | [计划与待说备忘复核](plugins/plan-review/README.zh-CN.md) | 看时机、真人来信和既有尝试，判断能否行动。不负责调度。 | 无 |
@@ -93,6 +93,6 @@ flowchart LR
 
 ## 预览版与许可
 
-**0.1.0-rc.4** · 已用 DSH 0.2.2-rc.5 命令行在隔离的 Windows 配置中测试。安装前请看[版本说明](CHANGELOG.zh-CN.md)。反馈完全自愿，插件不会自动向 GitHub 发帖。
+**0.1.0-rc.5** · 已用 DSH 0.2.2-rc.5 命令行在隔离的 Windows 配置中测试。安装前请看[版本说明](CHANGELOG.zh-CN.md)。反馈完全自愿，插件不会自动向 GitHub 发帖。
 
 新写的代码与文档选用源码可见许可 [MIT + NO CLAUDE 1.0](LICENSE)，许可标识为 `LicenseRef-MITNC-1.0`。请同时阅读 [The Shop 的使用说明](https://github.com/the-shop/mitnc)。[初始提交](LICENSE.initial-MIT)中的既有内容保留原 MIT 许可。宿主 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 由 DeepSeek AI 开发，单独安装，遵循其自身许可。

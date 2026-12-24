@@ -57,7 +57,7 @@ node --test plugins/thread-focus/test.mjs
 各リンクに使用例、権限、単独での導入と削除の手順があります。既存の DSH プロファイルとツールサービスを使います。どのプラグインも ChatGPT や第二のモデルなしで動作します。ホストが入出力をモデルに渡すことがあります。
 
 | プラグイン | 用途 | 保存 |
-|---|---|
+|---|---|---|
 | [グループの話題と参加者](plugins/thread-focus/README.ja.md) | 引用から話題と参加者を確認します。 | なし |
 | [関心の絞り込み](plugins/interest-filter/README.ja.md) | 語句を肯定例と否定例に照らして根拠を示します。 | なし |
 | [計画と伝言メモの確認](plugins/plan-review/README.ja.md) | 時刻、新着、試行履歴から実行を検討します。予約は行いません。 | なし |
@@ -93,6 +93,6 @@ flowchart LR
 
 ## プレビューとライセンス
 
-**0.1.0-rc.4** · Windows の隔離プロファイルで DSH 0.2.2-rc.5 の CLI を使って確認しました。導入前に[変更履歴](CHANGELOG.ja.md)をご覧ください。フィードバックは任意で、プラグインが GitHub に自動投稿することはありません。
+**0.1.0-rc.5** · Windows の隔離プロファイルで DSH 0.2.2-rc.5 の CLI を使って確認しました。導入前に[変更履歴](CHANGELOG.ja.md)をご覧ください。フィードバックは任意で、プラグインが GitHub に自動投稿することはありません。
 
 新規コードと文書にはソース閲覧可能な [MIT + NO CLAUDE 1.0](LICENSE)（`LicenseRef-MITNC-1.0`）を適用します。[The Shop の解説](https://github.com/the-shop/mitnc)もご覧ください。[初回コミット](LICENSE.initial-MIT)の内容には従来の MIT ライセンスが適用されます。DeepSeek AI の [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) は別途導入し、同製品のライセンスに従ってください。
