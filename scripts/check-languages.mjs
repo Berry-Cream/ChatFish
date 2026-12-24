@@ -20,7 +20,8 @@ assert.equal(catalog.defaultLanguage, 'en');
 assert.deepEqual(catalog.languages, languages);
 assert.deepEqual(dirs.sort(), catalog.plugins.map(p => p.id).sort());
 const guides = ['decisions/README', 'decisions/routes', 'decisions/second-role', 'decisions/lessons'];
-const docs = [...guides, 'README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
+const docs = [...guides, 'WELCOME-AGENTS', 'CONTRIBUTING', 'CREDITS', 'SECURITY', 'PRIVACY', 'ROADMAP', 'CHANGELOG',
+  'README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
   ...catalog.skills.map(s => s.path + '/SKILL'),
   ...catalog.plugins.map(p => p.path + '/README')];
 
@@ -54,8 +55,17 @@ for (const lang of languages) {
   assert(feedback.manualForm.endsWith('?template=' + form));
   assert(read(guide).includes(feedback.manualForm), 'Wrong form in ' + guide);
   assert.deepEqual([...yaml.matchAll(/^    id: (\S+)/gm)].map(m => m[1]),
-    ['plugin', 'decision', 'feedback', 'consent'], 'Feedback fields in ' + form);
-  assert.equal((yaml.match(/required: true/g) || []).length, 4);
+    ['category', 'plugin', 'decision', 'feedback', 'consent'], 'Feedback fields in ' + form);
+  assert.equal((yaml.match(/required: true/g) || []).length, 5);
+  const human = 'developer-feedback' + suffix(lang) + '.yml';
+  const humanYaml = read('.github/ISSUE_TEMPLATE/' + human);
+  assert.deepEqual([...humanYaml.matchAll(/^    id: (\S+)/gm)].map(m => m[1]),
+    ['category', 'context', 'details', 'consent']);
+  assert.equal((humanYaml.match(/required: true/g) || []).length, 4);
+  assert.ok(read(page('CONTRIBUTING', lang)).includes('?template=' + human));
+  const home = read(page('README', lang));
+  for (const item of catalog.plugins) assert.ok(home.includes('(' + item.path + '/' + page('README', lang) + ')'));
+  assert.ok(home.includes(catalog.previewVersion));
   assert(read(page('README', lang)).includes('(' + guide + ')'));
 }
 
@@ -118,7 +128,16 @@ for (const skill of catalog.skills) {
   }
 }
 
+assert.equal(catalog.autoInstall, false);
+assert.equal(catalog.feedback.automaticPosting, false);
+assert.equal(catalog.feedback.requires, 'separate-posting-authorization');
+assert.equal(new Set(catalog.plugins.map(p => p.tool)).size, catalog.plugins.length);
 for (const plugin of catalog.plugins) {
+  assert.match(plugin.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  assert.equal(plugin.path, 'plugins/' + plugin.id);
+  assert.equal(plugin.package, 'dsh-kit-' + plugin.id);
+  assert.equal(!!plugin.host.directoryVariable, plugin.permissions.files);
+  for (const k of ['network','subprocess','accounts','telemetry']) assert.equal(plugin.permissions[k], false);
   const dir = plugin.path + '/';
   const pkg = JSON.parse(read(dir + 'package.json'));
   assert.equal(pkg.name, plugin.package);
@@ -148,4 +167,4 @@ for (const plugin of catalog.plugins) {
     assert.deepEqual(shell, commands, 'Install and remove commands in ' + file);
   }
 }
-console.log('Verified ' + docs.length * languages.length + ' pages, 3 forms, ' + dirs.length + ' plugins and ' + installed.length + ' skills.');
+console.log('Verified ' + docs.length * languages.length + ' pages, 6 forms, ' + dirs.length + ' plugins and ' + installed.length + ' skills.');

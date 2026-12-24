@@ -27,6 +27,8 @@
 
 ## 仓库里可以直接选用什么
 
+[查看全部 12 个独立包](../README.zh-CN.md)。其中五个整理或复核判断，三个提供本地持久存储，以下四个处理传入的内容。
+
 [四则运算](../plugins/arithmetic/README.zh-CN.md)核算表达式。[文本差异](../plugins/text-diff/README.zh-CN.md)比较两段输入。[字幕检索](../plugins/subtitle-search/README.zh-CN.md)搜索已提供的字幕。[取帧时间](../plugins/frame-times/README.zh-CN.md)只计算时间点。例如先查字幕里的说法。若含义取决于手势，再调用获准的视频解码工具查看对应时段。缺少解码工具时，明确画面尚未核实。
 
 ## 单个工具之外的判断

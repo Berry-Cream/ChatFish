@@ -8,6 +8,8 @@
 
 We connected GPT through OpenAI’s Codex CLI. The first agent can ask a second model to check an idea. That second speaker can also decide when to join a conversation. You can try a different AI with the same boundaries. Only the GPT route describes our integration. The portable interface below is a design example. No provider, login or role profile is bundled.
 
+[Try the standalone request builder and optional host callback](../plugins/second-role/README.md) with a mock response.
+
 ## Give each role a job and its own memory
 
 1. Pick a distinct purpose. In this fictional example a planner suggests a museum visit. A reviewer checks assumptions about accessibility and can disagree or stay quiet. Give the reviewer a stable identifier, its own brief and a separate model call. Do not script its answer in the planner’s prompt.

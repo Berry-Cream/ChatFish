@@ -1,0 +1,38 @@
+name: 开发者问题或建议（简体中文）
+description: 使用虚构数据提问、报告问题或提建议。
+title: "[Developer] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先查看已有 Issue。排除私有数据、提示词、路径、凭据、日志和未公开文件。安全问题请按 SECURITY.zh-CN.md 私下报告。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 类别
+      options:
+        - 提问或报告问题
+        - 建议
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: 工具、文档或话题及相关版本
+      placeholder: "dsh-kit-text-diff 0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 想询问或改进什么？
+      description: 请给一个简短的虚构例子。写明预期与实际结果，或说明谁会受益、工具应何时停下。
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 发帖前确认
+      options:
+        - label: 我有权发布此内容，已排除私有信息和安全问题详情。
+          required: true

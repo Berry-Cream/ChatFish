@@ -1,0 +1,38 @@
+name: 開発者向けの質問と提案（日本語）
+description: 架空のデータで質問、不具合の報告、改善の提案ができます。
+title: "[Developer] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        既存の Issue を確認してください。非公開データ、プロンプト、パス、認証情報、ログ、未公開ファイルは含めないでください。セキュリティ上の懸念は SECURITY.ja.md に従い非公開で報告してください。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 種類
+      options:
+        - 質問または不具合
+        - 提案
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: ツール、ガイド、話題と関連バージョン
+      placeholder: "dsh-kit-text-diff 0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 質問や変更したい点は何ですか。
+      description: 短い架空の例で、期待した結果と実際の結果、または誰が助かるかと処理を止める条件を説明してください。
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 投稿前の確認
+      options:
+        - label: この投稿を共有する権限があり、非公開情報やセキュリティ上の懸念の詳細は除きました。
+          required: true

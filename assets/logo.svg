@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">ChatFish</title>
+<rect width="256" height="256" rx="56" fill="#082F3B"/><g transform="translate(8 24)"><g>
+  <path fill="#77E6C6" d="M59 87Q34 58 11 58Q7 84 25 105Q6 128 13 153Q39 149 59 124Z"/>
+  <path fill="#179489" d="M81 61Q100 26 136 27L145 62M88 141Q88 162 63 188Q111 184 137 147"/>
+  <path fill="#ECFFF8" d="M45 105Q76 47 132 47Q182 47 209 99Q212 105 209 111Q175 161 129 161Q108 161 96 155L68 170L73 144Q56 130 45 105Z"/>
+  <path fill="#52D8B5" d="M45 105Q76 47 132 47Q140 47 151 49Q125 103 54 119Z"/>
+  <circle cx="166" cy="92" r="8" fill="#092E3A"/>
+  <path d="M158 114Q166 122 175 114" fill="none" stroke="#092E3A" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#0A4D56"><circle cx="85" cy="111" r="5"/><circle cx="104" cy="111" r="5"/><circle cx="123" cy="111" r="5"/></g>
+  <circle cx="211" cy="51" r="10" fill="#FFC971"/><circle cx="232" cy="26" r="5" fill="#77E6C6"/>
+</g></g></svg>

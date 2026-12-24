@@ -40,17 +40,17 @@ The tool reserves the end margin and rounds evenly spaced positions between zero
 This plugin targets the DSH 0.2.2-rc.5 tools interface. You need a configured DSH profile, its tools service and the DSH CLI. There are no runtime dependencies on other plugins or extra packages. The tool does not access files, use the network or start processes. The host may include inputs and outputs in model context, so keep private material out of the arguments.
 
 1. Review the code and tests. Keep this folder in a stable location and run `node --test test.mjs` inside it with Node.js 24. DSH will load the linked local code. Changes to that folder affect future loads.
-2. Proceed only with permission and after the target profile has finished its work and stopped. Replace `desktop` and the absolute path with your profile and plugin directory. Do not overwrite a package with the same name.
+2. Proceed only with permission and after the target profile has finished its work and stopped. Replace `chatfish-lab` and the absolute path with your profile and plugin directory. Do not overwrite a package with the same name. Use an existing non-reserved profile. The desktop profile is managed by the official Desktop application.
 3. Reopen the profile, look for `video_frame_times` and run the example above. If you lack the CLI or installation permission, save it as a recommendation. Report it as usable only after the example succeeds.
 
 ```sh
-dsh plugin --profile desktop add "link:/absolute/path/to/frame-times"
+dsh plugin --profile chatfish-lab add "link:/absolute/path/to/frame-times"
 ```
 
 To uninstall, close the profile and run the command below. Reopen the profile and verify the tool is gone before moving the local folder.
 
 ```sh
-dsh plugin --profile desktop remove dsh-kit-frame-times
+dsh plugin --profile chatfish-lab remove dsh-kit-frame-times
 ```
 
 ## Credits and license

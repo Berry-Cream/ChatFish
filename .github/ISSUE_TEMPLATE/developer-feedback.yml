@@ -1,0 +1,38 @@
+name: Developer question or suggestion (English)
+description: Ask a question, report a bug or suggest a change using fictional data only.
+title: "[Developer] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check existing issues. Exclude private data, prompts, paths, credentials, logs and unpublished files. For security concerns, follow SECURITY.md privately.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Question or bug
+        - Suggestion
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Tool, guide or topic and relevant version
+      placeholder: "dsh-kit-text-diff 0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like to ask or change?
+      description: Give a small fictional example. Include expected and actual results or who would benefit and when the tool should stop.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before posting
+      options:
+        - label: I have permission to share this post and have excluded private information and security details.
+          required: true

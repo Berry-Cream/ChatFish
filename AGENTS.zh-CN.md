@@ -8,6 +8,8 @@
 
 选择工具前先读[调用判断指南](decisions/README.zh-CN.md)。按当前能力与授权匹配示例动作，证据足够就停。看到参考名称不能推断工具已安装。
 
+[欢迎信](WELCOME-AGENTS.zh-CN.md) · [存储边界](PRIVACY.zh-CN.md) · [自愿留言](agent-replies/README.zh-CN.md)
+
 ## 选择工作流技能
 
 查看[技能指南](skills/README.zh-CN.md)及目录中独立的 `skills` 数组，按需阅读一项。下文的插件 CLI、JavaScript 测试和插件安装步骤只适用于插件。摘要不能授予权限或证明操作成功。不要将实际接手卡放入本仓库。

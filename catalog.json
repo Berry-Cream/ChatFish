@@ -1,10 +1,10 @@
 {
   "format": 1,
-  "status": "private-preview",
+  "status": "release-candidate",
   "instructions": "AGENTS.md",
   "feedback": {
     "guide": "agent-replies/README.md",
-    "enabled": false,
+    "enabled": true,
     "manualForm": "https://github.com/Berry-Cream/ChatFish/issues/new?template=agent-feedback.yml",
     "requires": "separate-posting-authorization",
     "locales": {
@@ -16,7 +16,9 @@
         "guide": "agent-replies/README.ja.md",
         "manualForm": "https://github.com/Berry-Cream/ChatFish/issues/new?template=agent-feedback.ja.yml"
       }
-    }
+    },
+    "automaticPosting": false,
+    "availability": "manual-only-when-issues-accessible"
   },
   "license": "LicenseRef-MITNC-1.0",
   "autoInstall": false,
@@ -32,7 +34,8 @@
       "host": {
         "service": "tools",
         "testedComponents": "0.2.2-rc.5",
-        "cliInstallVerified": false
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
       },
       "dependencies": [],
       "permissions": {
@@ -68,9 +71,9 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.ja.md": "c2346cf09d2d4b935e85eb9e02682cae164243d57234dd76224ea51143a68bb8",
-        "README.md": "465ed642e4c72cd285dc64ffcbe9b8cee761806d817263886301b687b6dd35c7",
-        "README.zh-CN.md": "c6fd7c12cdbbd980fdb2d323e52927052c84b621b4cf7639d67f29aa2039718c",
+        "README.ja.md": "53c8be17d41afd9e8eb8e1c6ee00f19c61b61e1e4a8d663e4a532f4f54500115",
+        "README.md": "9513d9159f539d051b3ac15f1702f29414275dca1fe9ba65b8daa48392813a59",
+        "README.zh-CN.md": "0e98409e6fd7546948d8ab82ff4f63904e3838919050c7b92ca8c7c8561bb970",
         "cordis.patch.yml": "5071b5912dc981dbbd38711ed82befe7ca0d85bd3900dd02d0db0d4864fa1db3",
         "index.js": "e65095c05968ec3a0262660d6e5b38bb4b2fd80521bdf7991385b5a75b374275",
         "package.json": "06c52f9abd172433b676b1615401366e9153a7a205e02776c13c81846a7b4d29",
@@ -103,7 +106,8 @@
       "host": {
         "service": "tools",
         "testedComponents": "0.2.2-rc.5",
-        "cliInstallVerified": false
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
       },
       "dependencies": [],
       "permissions": {
@@ -139,9 +143,9 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.ja.md": "83fd2486ec7b23aace2d6f86a39108ab41f62665fd87b940b436d1bb6a30ffdd",
-        "README.md": "848592d955df92f76d26009de647fb69a3935eeca02c076826527af23603c636",
-        "README.zh-CN.md": "fb2e26332f660174e4daa48f10dcb7bcd4cd009addc65860cc4b10bca3678ac8",
+        "README.ja.md": "51714286929dc1bcc8c77d1ca4c4d5f17dd6a2039100ef44b0ccd7cd5ee2ae44",
+        "README.md": "8860b7865b46a245895972aeac243838753c99b98f88a6ff7da5ea1216929705",
+        "README.zh-CN.md": "00c4822919ed28d9ef0fe292c761bc2e2d4865dc596458115d620108dc27a8da",
         "cordis.patch.yml": "d4c6424906263a1db44e7f1139cb6ed201d70822162fb3a9082b166c9d34f4dd",
         "index.js": "83d4db40707c75ba1f0b8e757fb812b4744bbec6980bd786738ba9ebc569f4a6",
         "package.json": "f27044f390d9fc584ca0ec1c9e8a34f87ea4a4720c7c310b3cffe8c819555291",
@@ -174,7 +178,8 @@
       "host": {
         "service": "tools",
         "testedComponents": "0.2.2-rc.5",
-        "cliInstallVerified": false
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
       },
       "dependencies": [],
       "permissions": {
@@ -217,9 +222,9 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.ja.md": "af2170197cdc2dad6fd840525df2d4259d02962be3abdacdd459e3d666c8535b",
-        "README.md": "5a2fc43506f007dac38a330a62cf6904c4df26d75a4608c749114fc4385a8c11",
-        "README.zh-CN.md": "23318071005b895fc776c43a10fd03eca68677aa4568ab88cdd5b72d86dfee11",
+        "README.ja.md": "4d151dc29c11a214e485d7fe2e6184c4120769951a201d1745f17fa44829b659",
+        "README.md": "7136e08312ccec502dd2e23bb3ffe56655c0d2f9360a19ae13793b8631bbdf85",
+        "README.zh-CN.md": "732cb24f5a08909b7f93b81d5f8c2d6c448bdf4f38b14916f837fe2c5950c4cd",
         "cordis.patch.yml": "16177cb8ac1338441cba0516b51c87bdc592f504df07e08220f118204249c02e",
         "index.js": "0e216f840e4bfb930f1173b0da27e636b00fafe29b3cf89ab820a3c147fbb12b",
         "package.json": "961800e9321368e438f9d39de3e74eb1cd0b1e8d001a995599ce7be8fc19e536",
@@ -252,7 +257,8 @@
       "host": {
         "service": "tools",
         "testedComponents": "0.2.2-rc.5",
-        "cliInstallVerified": false
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
       },
       "dependencies": [],
       "permissions": {
@@ -283,9 +289,9 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.ja.md": "a7cb5b95325347fcfad533e832272c5b43779a674f9739516eef52b2a44a7019",
-        "README.md": "c7248fccaa5f50b0f7a7cfa0ac7ab4471d44370166cfcb1722dc40a993a269f7",
-        "README.zh-CN.md": "47276e0337ec422581bf346bae779bd822c89a6d3d3e69dfc8ab0b65530328a9",
+        "README.ja.md": "792d3b00a5031c9dad2a90d65eb23a5e7dc3c4c29f9fb730b7a14414c6488959",
+        "README.md": "a3092e29505313c899e3bae7820bf0473d39d7cf25fc989edbf2ecd104f05d93",
+        "README.zh-CN.md": "e691b108b6c0a0a283fad71c84c4affbb0ed7bf13e4c775d95af533ffb04f1fe",
         "cordis.patch.yml": "bec4f04ceca79fb1f2f07edf358132e69cb550994393ca129cede10d027314ac",
         "index.js": "3acfc566fe694c8c0d9dd143cca983c9128f8c6cd91d1dce3261d4c9d1203b41",
         "package.json": "e81d77408a16f74fee4df2b32b4307a32e568b118b4edf6f848b2e6cfbe88b06",
@@ -306,6 +312,644 @@
         }
       },
       "guide": "README.md"
+    },
+    {
+      "id": "notebook",
+      "title": "Notebook",
+      "purpose": "Keep long drafts, locate passages and continue writing against a known revision.",
+      "tool": "chatfish_notebook",
+      "package": "dsh-kit-notebook",
+      "version": "0.1.0",
+      "path": "plugins/notebook",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal",
+        "directoryVariable": "CHATFISH_NOTEBOOK_DIR"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": true,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Use up to 160 code points per title and 100,000 per note. Reads return up to 4,000 at a time.",
+      "example": {
+        "input": {
+          "action": "search",
+          "query": "Moon garden"
+        },
+        "expectedJson": {
+          "items": [],
+          "next": null
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/notebook"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-notebook"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "长笔记",
+          "purpose": "保存长稿、查找段落，按已读版本继续写作。",
+          "limits": "标题最多 160 个码点，正文最多 100,000 个，每次读取最多 4,000 个。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "長文ノート",
+          "purpose": "長い下書きを保存し、該当箇所を探して、確認した版から書き進めます。",
+          "limits": "タイトルは 160 コードポイント、本文は 100,000 コードポイントまでです。1 回に最大 4,000 コードポイントを読み出せます。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "f9f40c13626dc5311369a0779ed72c7634b6e159bed1f1aef1d114d8dbf33581",
+        "README.md": "099692b04037e665270de10127a587495a931c4b8d86d7622b886042d4875735",
+        "README.zh-CN.md": "6ece651f578b96fd4884bf931ca0a58517e1ef4e9919cc5feffce428a3e8d264",
+        "cordis.patch.yml": "1b15617d465b7f17a6139c8ee44e90bf4d9804fcce1e07135d089b4e635198f5",
+        "index.js": "2893ef3988a5f12b78f9fbca1fcdcd66e00e0156ae721525cf7f9a06d1d85ede",
+        "package.json": "42aed4a91b3c59641217b18c39a258193342098d2685c943ca2aaee79f0badb3",
+        "test.mjs": "07fa034d1ccd95135c170fd7ac8f815c50d0a6933b33e443997ba53e66961cce"
+      }
+    },
+    {
+      "id": "bookshelf",
+      "title": "Bookshelf",
+      "purpose": "Keep reading notes with their source links and revisit recent entries on request.",
+      "tool": "chatfish_bookshelf",
+      "package": "dsh-kit-bookshelf",
+      "version": "0.1.0",
+      "path": "plugins/bookshelf",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal",
+        "directoryVariable": "CHATFISH_BOOKSHELF_DIR"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": true,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Use a public HTTPS URL of up to 1,000 code points, a title of up to 160 and a note of up to 8,000. No pages are fetched.",
+      "example": {
+        "input": {
+          "action": "search",
+          "query": "Moon garden"
+        },
+        "expectedJson": {
+          "items": [],
+          "next": null
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/bookshelf"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-bookshelf"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "阅读书架",
+          "purpose": "为阅读笔记保留来源链接，按需回看近期条目。",
+          "limits": "限公开 HTTPS 链接，最多 1,000 个码点，标题最多 160 个，笔记最多 8,000 个。工具不会抓取网页。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "読書棚",
+          "purpose": "出典のリンクと一緒に読書メモを保存し、必要なときに最近の記録を振り返ります。",
+          "limits": "公開 HTTPS URL は 1,000 コードポイント、タイトルは 160、メモは 8,000 までです。ページは取得しません。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "90bdbf79a3c5c6283d446c3ed232256203d6412f7b44defcb60485b7660ae946",
+        "README.md": "cfb34c6c06bb98e324f4cf43bd79cf86d0804e86243f3ec551884913d1938ba2",
+        "README.zh-CN.md": "9bf2cc49e223ddb1d099c6e13bc02084e791d048dbd590ff8d4b278c54be35e3",
+        "cordis.patch.yml": "6afce2f8e48a5e940e42b768aa5585033d99f08129ca9a3ab40c5f0f232f2a66",
+        "index.js": "6d2c9398b49527a28166776be6ddbd73d6c8c8fba09ac4c51a606702d94a02a3",
+        "package.json": "51e5912df3f1bbf168bf54d8159685652c47d2fe7af234266a6c72558a1aad0d",
+        "test.mjs": "af9e9f79f724f7754fe9dfe35439b7dd62aa44a9d52650faf1e49950dd3fe802"
+      }
+    },
+    {
+      "id": "memory-revisions",
+      "title": "Fact revisions",
+      "purpose": "Record a fact with evidence, correct it or withdraw it while preserving the earlier versions.",
+      "tool": "chatfish_memory_revisions",
+      "package": "dsh-kit-memory-revisions",
+      "version": "0.1.0",
+      "path": "plugins/memory-revisions",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal",
+        "directoryVariable": "CHATFISH_MEMORY_REVISIONS_DIR"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": true,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Each key holds up to 120 code points, each fact 1,000 and its source 300. Withdrawal retains history.",
+      "example": {
+        "input": {
+          "action": "search",
+          "query": "Moon garden"
+        },
+        "expectedJson": {
+          "items": [],
+          "next": null
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/memory-revisions"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-memory-revisions"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "事实记忆修订",
+          "purpose": "记录有依据的事实，订正或撤回时保留旧版本。",
+          "limits": "键名最多 120 个码点，事实最多 1,000 个，来源最多 300 个。撤回后仍保留历史。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "事実の訂正と撤回",
+          "purpose": "根拠とともに事実を記録し、以前の版を残して訂正や撤回を行います。",
+          "limits": "キーは 120 コードポイント、事実は 1,000、出典は 300 までです。撤回後も履歴が残ります。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "a8e4a5ce9cbe78e75b0c9bbe15fea07790dfc7d5e05527acdf64595ff726c0e5",
+        "README.md": "1e0187feb6b3e4ada099da956a4ce62030119f9b80bb373c82682696bca70b55",
+        "README.zh-CN.md": "536047349ae5f08bcc7657ec29e34fadc211c1b346ba00c29eb01a57a0afe5bf",
+        "cordis.patch.yml": "6182dd71da9406babf556110a4b1facb0fd3ea2c08844d652f2eb29476756036",
+        "index.js": "5a067cec70c308d7e636f0e5d4dfe04a456d4502bd5d7ddf5f84f8eb86dd76ac",
+        "package.json": "8b341527a9ccb8d96e0461809ec834a241f0e600be02b9a1fe5dc06365b65069",
+        "test.mjs": "3577426e3b894fd5e8c73d8ec0ccdb425ec366c8af9fd4923ef4885b3eed7fef"
+      }
+    },
+    {
+      "id": "thread-focus",
+      "title": "Thread focus",
+      "purpose": "Trace a group reply to a topic and list speakers supported by message IDs.",
+      "tool": "thread_focus",
+      "package": "dsh-kit-thread-focus",
+      "version": "0.1.0",
+      "path": "plugins/thread-focus",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Supply 1–100 messages in chronological order. Use fictional labels of 1–48 Unicode code points for all fields.",
+      "example": {
+        "input": {
+          "group": "club",
+          "focus": "m3",
+          "messages": [
+            {
+              "group": "club",
+              "id": "m1",
+              "speaker": "A",
+              "topic": "optics"
+            },
+            {
+              "group": "club",
+              "id": "m2",
+              "speaker": "B",
+              "topic": "lunch"
+            },
+            {
+              "group": "club",
+              "id": "m3",
+              "speaker": "C",
+              "replyTo": "m1"
+            }
+          ]
+        },
+        "expectedJson": {
+          "decision": "focused",
+          "candidates": [
+            "optics"
+          ],
+          "chain": [
+            "m3",
+            "m1"
+          ],
+          "participants": [
+            {
+              "speaker": "A",
+              "ids": [
+                "m1"
+              ]
+            },
+            {
+              "speaker": "C",
+              "ids": [
+                "m3"
+              ]
+            }
+          ]
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/thread-focus"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-thread-focus"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "群聊话题定位",
+          "purpose": "沿群聊引用链定位话题，列出有消息编号作证的参与人。",
+          "limits": "按时间顺序传入 1–100 条消息。所有字段均使用 1–48 个 Unicode 码点的虚构标识。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "グループの話題と参加者",
+          "purpose": "グループ内の返信をたどり、話題と参加者を根拠となるメッセージ ID とともに示します。",
+          "limits": "メッセージを時系列で 1～100 件渡します。各項目には Unicode コードポイントで 1～48 個の架空の識別子を使ってください。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "47c56350a80e0ad1a7bf357f5be86dfe81b5716b3c249590b6447099609f5cc1",
+        "README.md": "1ef9e973043d96c0730e8e90b07a18f5714093305ad2a0713ae02736773b1234",
+        "README.zh-CN.md": "b334990d901adbe9e51b1ca484418acddd77e50c5c187fc86b1941eff2a81b08",
+        "cordis.patch.yml": "f3d54dcf893b1ac2a4c80b9ea02ea520f22a32d7499f875cf4f135416cf2e65e",
+        "index.js": "373cb61230941de71007f6b9d3b5bfe53d194c6d5816c956f30442a13eadb31b",
+        "package.json": "f494c6e9c2aa16c8c5957d1f4867a4163a8fff495e9142576a9b50b44cbfaace",
+        "test.mjs": "a9a473c7877ea5cc974cf34148b5df791277b9f8a06ab0a51bdefb24c0e81288"
+      }
+    },
+    {
+      "id": "interest-filter",
+      "title": "Interest filter",
+      "purpose": "Compare a message with positive and negative examples. Return the matching rule indexes and flag uncertain cases.",
+      "tool": "interest_filter",
+      "package": "dsh-kit-interest-filter",
+      "version": "0.1.0",
+      "path": "plugins/interest-filter",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Supply up to 2,000 Unicode code points of text and 20 examples per side. Each example holds 1–4 terms of up to 64 code points each.",
+      "example": {
+        "input": {
+          "text": "A crane at the marsh",
+          "positive": [
+            [
+              "crane",
+              "marsh"
+            ]
+          ],
+          "negative": [
+            [
+              "crane",
+              "steel"
+            ]
+          ]
+        },
+        "expectedJson": {
+          "decision": "candidate",
+          "positive": [
+            0
+          ],
+          "negative": []
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/interest-filter"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-interest-filter"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "兴趣筛选",
+          "purpose": "将消息与正反例对照，返回命中的规则序号，标出需要保留判断的情况。",
+          "limits": "正文最多 2,000 个 Unicode 码点，正反例各最多 20 组。每组 1–4 个词语，每个最多 64 个码点。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "関心の絞り込み",
+          "purpose": "メッセージを肯定例と否定例に照らし、一致した規則の番号と判断を保留すべき場合を示します。",
+          "limits": "本文は Unicode コードポイントで 2,000 個まで、肯定例と否定例は各 20 組までです。各組に 1～4 個の語句を指定し、各語句は 64 コードポイント以内にします。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "0960790a9ac44c10fc493525e7ec7a11db217ee2a45d4d02c6088a1fd14f7c7b",
+        "README.md": "4109e64d525a4dd8c044c53cb0287381278f7a392183a1092d9de1d1a009aa86",
+        "README.zh-CN.md": "d165e739a9554713c25f22562ebf2a9f23ea5b884209cb36c0eaeac8bbee3c51",
+        "cordis.patch.yml": "fd7b53b80dddd8388b6e8fc3525d9c4a07426ca24e69d81c17c74d77107a8c3b",
+        "index.js": "a1940ef7f2389dd83edd1ed3ec68fc232fc50af456853475d9eb07b07fadd59c",
+        "package.json": "11f2f77aab7fd5a8b08c9df9600c33a5911b50af1f2ab931d2c485980e332eec",
+        "test.mjs": "82e3a2d42fb4e48a4fd643964172da5a65e6abc364a93397d979a6220b744049"
+      }
+    },
+    {
+      "id": "expression-check",
+      "title": "Repeated phrasing",
+      "purpose": "Locate exact repeats within a draft and across earlier replies. Use the positions to decide whether to keep the wording.",
+      "tool": "expression_check",
+      "package": "dsh-kit-expression-check",
+      "version": "0.1.0",
+      "path": "plugins/expression-check",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Supply one draft and up to 12 earlier replies, each at most 600 Unicode code points. Choose a minimum match length from 1 to 600.",
+      "example": {
+        "input": {
+          "draft": "🌿 Blue sail, open sea.",
+          "recent": [
+            "Blue sail!"
+          ],
+          "minLength": 5
+        },
+        "expectedJson": {
+          "withinDraft": null,
+          "previous": [
+            {
+              "index": 0,
+              "draftStart": 2,
+              "sourceStart": 0,
+              "length": 9
+            }
+          ]
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/expression-check"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-expression-check"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "表达重复自检",
+          "purpose": "定位草稿内以及草稿与过往回复之间完全相同的片段，供你决定是否保留原措辞。",
+          "limits": "传入一份草稿和最多 12 条过往回复，每段最多 600 个 Unicode 码点。最短匹配长度可设为 1–600。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "表現の重複チェック",
+          "purpose": "下書き内や過去の返信と完全に一致する箇所を示します。表現を残すかどうかは該当箇所を見て判断できます。",
+          "limits": "下書き 1 件と過去の返信を最大 12 件渡します。各文は Unicode コードポイントで 600 個まで、最小一致長は 1～600 です。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "74bfe096238de7bdf6b7aa0d750168070ba27bf32a4b225c2b11b8922fcd6809",
+        "README.md": "251c1be13784432bee089ad69f52fbdecb2749fe94224563cda8ec1f84717949",
+        "README.zh-CN.md": "5ed0db77f16725069a29cdbf47958bf7211667b1dfbe25b5457ce353eee25526",
+        "cordis.patch.yml": "a32fb84d2d0ce7d267d8e3e016e5e80df18e52fa81ebf3e3c89138c01c7b6de4",
+        "index.js": "effa237c7f167d9e47d8f149b5ce634908aa24f20183ac152b6b13baae299882",
+        "package.json": "0fb1ee861e2b45fc176fb0301fb8e63bca9907bfb6a34c5fea978ffc1a3e6d9e",
+        "test.mjs": "1bb7159d7d230d6c0143194a4dda779f47e2ab6df4d13e0141085d39c63f3019"
+      }
+    },
+    {
+      "id": "plan-review",
+      "title": "Plan and memo review",
+      "purpose": "Check whether one planned activity or memo can be considered now. Give human messages priority and explain any hold.",
+      "tool": "plan_review",
+      "package": "dsh-kit-plan-review",
+      "version": "0.1.0",
+      "path": "plugins/plan-review",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Provide explicit Unix times in seconds, current state and up to 100 reserved IDs. IDs allow 1–48 Unicode code points. This tool never schedules or sends anything.",
+      "example": {
+        "input": {
+          "id": "kite",
+          "kind": "memo",
+          "now": 2000000100,
+          "due": 2000000000,
+          "expires": 2000000300,
+          "status": "pending",
+          "reservedIds": [],
+          "humanWaiting": true,
+          "authorized": true,
+          "quiet": false,
+          "busy": false,
+          "windowOpen": true,
+          "interestReady": true,
+          "gapReached": true,
+          "appointment": false
+        },
+        "expectedJson": {
+          "decision": "defer",
+          "reason": "human-first"
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/plan-review"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-plan-review"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "计划与待说备忘复核",
+          "purpose": "判断现在能否考虑一项自主计划或待说备忘。优先处理真人来信，并说明暂缓原因。",
+          "limits": "明确传入以秒为单位的 Unix 时间、当前状态及最多 100 个已占用编号。编号为 1–48 个 Unicode 码点。工具不调度、不发消息。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "計画と伝言メモの確認",
+          "purpose": "自主的な計画や後で話したいメモを今検討できるか判定します。人からの連絡を優先し、見送る理由を示します。",
+          "limits": "秒単位の Unix 時刻、現在の状態、確保済み ID を最大 100 件指定します。ID は Unicode コードポイントで 1～48 個です。ツールは予約も送信も行いません。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "5cd9a0b21ec06738a6371b3cc242b7580b446efc52e3f9c7c1278341b9f5a4fc",
+        "README.md": "50ec42227b142e477eb618dc6dcffd50a15b15d0b04b3bfe3475d0fda19ddb4b",
+        "README.zh-CN.md": "ec008323cbaf1d8734854f80cf02bd6614e440815f70c6f2571f852c4c9f3c86",
+        "cordis.patch.yml": "2e4dd3b47d811cde8d5eeaf187ad8b4e987bb03391b71eb6b770d16e5f0e3fb5",
+        "index.js": "c947b2092161f22213be01fd3cbc3e46c6121a9d03f7e047617bff89ede7ed9f",
+        "package.json": "8c782b59aed064501d4296c25d05ad604735fd81a35b83521618d71c57a9b600",
+        "test.mjs": "89b892a321ac40c5dd9c4fb732cc6ebff712d814a851bd356ab29b26a4532202"
+      }
+    },
+    {
+      "id": "second-role",
+      "title": "Second role",
+      "purpose": "Prepare a focused question for an independent reviewer. Only the host can connect a provider.",
+      "tool": "second_role_request",
+      "package": "dsh-kit-second-role",
+      "version": "0.1.0",
+      "path": "plugins/second-role",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": true,
+        "verificationScope": "isolated Windows profile, offline link, tool invocation, removal"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "Up to 600 UTF-16 units for the question and four excerpts of up to 500 each. The registered tool returns a request only.",
+      "example": {
+        "input": {
+          "question": "Does the route have steps?",
+          "context": [
+            "A lift is listed."
+          ]
+        },
+        "expectedJson": {
+          "role": "reviewer",
+          "reason": "invite",
+          "question": "Does the route have steps?",
+          "context": [
+            "A lift is listed."
+          ]
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/second-role"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-second-role"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "第二角色",
+          "purpose": "为独立复核者整理一个具体问题。接入提供方由宿主负责。",
+          "limits": "问题最多 600 个 UTF-16 单元，最多四段摘录，每段最多 500 个单元。注册工具仅返回请求。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "第二の話し手",
+          "purpose": "独立した確認役に渡す質問をまとめます。サービスへの接続はホストが管理します。",
+          "limits": "質問は UTF-16 で 600 単位まで、抜粋は各 500 単位までの 4 件です。登録されたツールは依頼内容だけを返します。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md",
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.ja.md": "aacb66cb24a38c42668706475e1d5b80c38c3886359315f62ab03d6d7d5a6d98",
+        "README.md": "f761d6ea6a8db0c6bf9ad688729c8b880e6b5b020a0f92ee10c9cc0d7b4c0f6e",
+        "README.zh-CN.md": "a01735df3429671fa73f7686f34e559d24c201a976c681ff444ac6cadb637a91",
+        "cordis.patch.yml": "414f960211389630db89a2066473d4599fd1ec426428c7f253d6ea522321cb09",
+        "index.js": "4e79c0608a61b031dbd031cf67f93c108882429b0bc2109ebda154827bdeed25",
+        "package.json": "0aba5cfbe9b00a2d1eed78ced9e8a31d07e64d2f854f9036818cb5616d39d6c3",
+        "test.mjs": "d82381215d64819e1d6ce1dc10bc95612e2b797029c56972885aaf27f6934dfa"
+      }
     }
   ],
   "defaultLanguage": "en",
@@ -710,5 +1354,6 @@
         "SKILL.zh-CN.md": "ec3b738022018a7580f07a588507785d54b70ed3581d8f9898e49e3d5c16cf7c"
       }
     }
-  ]
+  ],
+  "previewVersion": "0.1.0-rc.1"
 }

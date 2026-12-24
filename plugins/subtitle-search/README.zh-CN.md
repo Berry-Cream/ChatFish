@@ -47,17 +47,17 @@
 适用于已配置的 DSH，按 0.2.2-rc.5 的工具接口开发。需要启用 tools 服务以及可用的 DSH CLI。无第三方运行依赖，不需要安装其他工具。本包代码不读写文件、不联网、不启动外部程序。宿主可把输入和输出纳入模型上下文，避免传入隐私。
 
 1. 将本目录单独保存到稳定位置。在该目录用 Node.js 24 执行 `node --test test.mjs`。先审阅源码和测试。安装会使 DSH 加载本地代码，目录变更也会影响以后加载的内容。
-2. 在已获授权、目标配置空闲且已退出的情况下，按实际 profile 和本目录绝对路径替换示例。下例使用 desktop。已安装同名包时不要覆盖。
+2. 在已获授权、目标配置空闲且已退出的情况下，按实际 profile 和本目录绝对路径替换示例。下例使用 chatfish-lab。已安装同名包时不要覆盖。 请使用已有的非保留配置。桌面版保留配置由对应的官方桌面应用管理。
 3. 重新打开目标配置，确认出现 `subtitle_find` 并复现上面的例子。找不到 CLI 或宿主不允许安装时，保留为推荐项。没有通过验证前不要声称已装好。
 
 ```sh
-dsh plugin --profile desktop add "link:/absolute/path/to/subtitle-search"
+dsh plugin --profile chatfish-lab add "link:/absolute/path/to/subtitle-search"
 ```
 
 卸载时在该配置退出后运行下面的命令，再启动核实该工具消失。最后才可移动本地目录。
 
 ```sh
-dsh plugin --profile desktop remove dsh-kit-subtitle-search
+dsh plugin --profile chatfish-lab remove dsh-kit-subtitle-search
 ```
 
 ## 参考与授权

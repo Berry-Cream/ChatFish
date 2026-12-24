@@ -1,0 +1,18 @@
+{
+  "name": "dsh-kit-expression-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Locate exact repeats within a draft and across earlier replies. Use the positions to decide whether to keep the wording.",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

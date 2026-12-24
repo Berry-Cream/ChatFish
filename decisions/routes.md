@@ -27,6 +27,8 @@ These 57 names describe capabilities in the reference integration. Match them by
 
 ## What you can run from this repository
 
+[Browse all 12 standalone packages](../README.md). Five prepare or review decisions, three persist local data and four process supplied inputs as shown below.
+
 [Arithmetic](../plugins/arithmetic/README.md) checks an expression. [Text changes](../plugins/text-diff/README.md) compares two supplied strings. [Subtitle search](../plugins/subtitle-search/README.md) searches provided cues. [Frame timing](../plugins/frame-times/README.md) computes timestamps only. For example, search the captions for a phrase first. If its meaning depends on a gesture, request an authorized decoder for that interval. Without it, report that the picture remains unchecked.
 
 ## Decisions outside a single tool
