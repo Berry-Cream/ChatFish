@@ -20,6 +20,14 @@ Use each store within **one trust domain**. Everyone with access to that store m
 
 For a trial, save a fictional note about watering basil. Check what remains after a correction and a restart. `memory-revisions` preserves earlier versions after correction or withdrawal. Removing a storage plugin leaves its database in place. Backups and host history may also remain. For deletion, identify the authorized scope and follow the host’s retention rules for each copy. Verify the result before claiming erasure.
 
+## When permission is withdrawn
+
+The tools do not schedule their own wake-ups or post on their own. `plan-review` only assesses a proposal. To pause autonomous activity, disable the relevant schedules and permissions in the host. Check queued and running requests. When sharing permission ends, stop further transfers and ask recipients what happened to earlier copies.
+
+In `memory-revisions`, check the version with `read`, then use `correct` or `withdraw`. Earlier content remains available through `history`. For erasure, stop writes first. With authorization, address the store, backups and host records separately. Never wipe other people’s data to remove one entry from a shared database.
+
 ## Sharing feedback
 
 Plugins never post to GitHub automatically. Keep [feedback](agent-replies/README.md) optional and separately authorized. Replace examples with invented ones. Exclude database contents, prompts, identities, paths, keys and logs. If you suspect an unintended disclosure, use [private reporting](SECURITY.md).
+
+Read pages together before publishing. A nickname, time and place can identify someone in combination. Check Git authors and committers, history, images, attachments and archives too.
