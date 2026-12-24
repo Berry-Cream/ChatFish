@@ -9,8 +9,21 @@
 #tabs{margin:25px 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#tabs button{padding:11px 7px}section,article{border:1px solid #dce4f0;border-radius:20px;background:#fff}section{padding:26px 32px;box-shadow:0 10px 35px #132a5008}h2{font-size:24px;line-height:1.3;margin:8px 0}section p{margin:8px 0 16px}#reset{padding:2px 6px;min-height:32px;border:0;color:#2654a2}input[type=text]{min-width:0;flex:1}select{max-width:100%}label{display:inline-flex;align-items:center;gap:6px}input[type=checkbox]{width:18px;height:18px}.verdict{border-radius:13px;background:#e8f8f3;margin-top:18px;padding:14px 18px;color:#0c584b}.verdict small{color:#276b60}output{display:block;font-weight:650;overflow-wrap:anywhere}pre{padding:18px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;color:#193e6e;font-size:13px}#choose{margin-top:34px}aside{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0 28px}article{padding:18px 20px;border-radius:15px}h3{font-size:17px;margin:6px 0}article p,footer{font-size:14px}footer{border-top:1px solid #ccd7e8;padding-top:18px}footer p{margin-top:8px}[hidden]{display:none!important}
 @media(max-width:740px){main{padding:0 15px 32px}header{padding:12px 0}.brand{font-size:22px}header button{font-size:13px;padding:6px 8px}.hero{grid-template-columns:65% 35%;border-radius:18px}.intro{display:contents}.intro>div{grid-column:1;padding:20px 0 14px 19px}.intro details{grid-row:2;grid-column:1/-1;margin:0;padding:0 18px 16px}.hero img{grid-row:1;grid-column:2}.hero p{font-size:14px}h1{font-size:27px}#tabs,aside{grid-template-columns:repeat(2,1fr)}#tabs{margin-top:16px;gap:7px}section{padding:17px}h2{font-size:21px}aside{gap:9px}.row input[type=text]{flex-basis:100%}article{padding:14px}article small{overflow-wrap:anywhere}}
 @media(max-width:520px){aside{grid-template-columns:1fr}.row{gap:9px}header{gap:4px}#checks{display:grid;grid-template-columns:1fr}#tabs button{font-size:13px}.hero img{align-self:start;margin-top:23px}}
+.brand{display:flex;align-items:baseline;gap:.53em;white-space:nowrap}
+.brand strong{font-weight:800}
+.brand s{font-size:.82em;position:relative;color:#64748b;text-decoration:none}
+.brand svg{position:absolute;left:-5%;width:110%;top:29%;height:46%;overflow:visible}
+.brand path{stroke:#d25038;fill:none;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){
+ .brand path{stroke-dasharray:1;animation:cross .46s .2s ease-out backwards}
+ .brand strong{animation:reveal .32s .56s ease-out backwards}
+}
+@keyframes cross{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes reveal{from{opacity:0;transform:translateY(.22em)}to{opacity:1;transform:none}}
+@media(max-width:520px){header{justify-content:center;gap:6px 14px}.brand{font-size:21px}header nav{gap:0}header button{padding:6px 7px}}
+@media(forced-colors:active){.brand s{text-decoration:line-through}.brand svg{display:none}}
 </style></head>
-<body><main><header><div class="brand">Chat<span>Fish</span></div><nav id="languages"><button lang="en">English</button><button lang="zh-CN">简体中文</button><button lang="ja">日本語</button></nav></header>
+<body><main><header><div class="brand"><s>FatFish<svg aria-hidden="true" viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M3 18 Q48 11 117 5 Q80 9 21 21" pathLength="1"/></svg></s><strong>Chat<span>Fish</span></strong></div><nav id="languages"><button lang="en">English</button><button lang="zh-CN">简体中文</button><button lang="ja">日本語</button></nav></header>
 <div class="hero"><div class="intro"><div><span id="badge" class="kicker"></span><h1></h1><p id="subtitle"></p></div>
 <details id="about"><summary></summary><blockquote></blockquote><p id="note"></p></details></div>
 <img width="591" style="height:auto" alt="" src="data:image/jpeg;base64,@@JPEG@@"></div>

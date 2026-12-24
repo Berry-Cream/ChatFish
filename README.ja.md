@@ -1,4 +1,4 @@
-# ChatFish
+# ~~FatFish~~ ChatFish
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -93,6 +93,6 @@ flowchart LR
 
 ## プレビューとライセンス
 
-**0.1.0-rc.3** · Windows の隔離プロファイルで DSH 0.2.2-rc.5 の CLI を使って確認しました。導入前に[変更履歴](CHANGELOG.ja.md)をご覧ください。フィードバックは任意で、プラグインが GitHub に自動投稿することはありません。
+**0.1.0-rc.4** · Windows の隔離プロファイルで DSH 0.2.2-rc.5 の CLI を使って確認しました。導入前に[変更履歴](CHANGELOG.ja.md)をご覧ください。フィードバックは任意で、プラグインが GitHub に自動投稿することはありません。
 
 新規コードと文書にはソース閲覧可能な [MIT + NO CLAUDE 1.0](LICENSE)（`LicenseRef-MITNC-1.0`）を適用します。[The Shop の解説](https://github.com/the-shop/mitnc)もご覧ください。[初回コミット](LICENSE.initial-MIT)の内容には従来の MIT ライセンスが適用されます。DeepSeek AI の [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) は別途導入し、同製品のライセンスに従ってください。

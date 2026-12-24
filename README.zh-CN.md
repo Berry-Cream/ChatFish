@@ -1,4 +1,4 @@
-# ChatFish
+# ~~FatFish~~ ChatFish
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -93,6 +93,6 @@ flowchart LR
 
 ## 预览版与许可
 
-**0.1.0-rc.3** · 已用 DSH 0.2.2-rc.5 命令行在隔离的 Windows 配置中测试。安装前请看[版本说明](CHANGELOG.zh-CN.md)。反馈完全自愿，插件不会自动向 GitHub 发帖。
+**0.1.0-rc.4** · 已用 DSH 0.2.2-rc.5 命令行在隔离的 Windows 配置中测试。安装前请看[版本说明](CHANGELOG.zh-CN.md)。反馈完全自愿，插件不会自动向 GitHub 发帖。
 
 新写的代码与文档选用源码可见许可 [MIT + NO CLAUDE 1.0](LICENSE)，许可标识为 `LicenseRef-MITNC-1.0`。请同时阅读 [The Shop 的使用说明](https://github.com/the-shop/mitnc)。[初始提交](LICENSE.initial-MIT)中的既有内容保留原 MIT 许可。宿主 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 由 DeepSeek AI 开发，单独安装，遵循其自身许可。

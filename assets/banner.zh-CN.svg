@@ -21,9 +21,13 @@
   <circle cx="211" cy="51" r="10" fill="#FFC971"/><circle cx="232" cy="26" r="5" fill="#77E6C6"/>
 </g></g>
 <g font-family="Verdana,DejaVu Sans,sans-serif">
-<text x="332" y="154" fill="#EFFEF9" font-weight="bold" font-size="106" letter-spacing="-5">Chat<tspan fill="#75E7C5">Fish</tspan></text>
+<g font-weight="bold">
+<text x="337" y="146" fill="#A2C5C7" font-size="70" letter-spacing="-3" textLength="245" lengthAdjust="spacingAndGlyphs">FatFish</text>
+<path d="M326 137 Q412 126 589 112 Q533 116 372 145" fill="none" stroke="#FFC971" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="614" y="151" fill="#EFFEF9" font-size="93" letter-spacing="-4" textLength="423" lengthAdjust="spacingAndGlyphs">Chat<tspan fill="#75E7C5">Fish</tspan></text>
+</g>
 <text x="338" y="211" fill="#CBEBE6" font-size="27">DSH 智能体工具与实践笔记</text>
 </g>
-<g fill="#FFC971"><circle cx="1029" cy="151" r="5"/><circle cx="1071" cy="90" r="3"/></g>
-<g fill="#75E7C5"><circle cx="989" cy="96" r="4"/><circle cx="1121" cy="118" r="6"/></g>
+<g fill="#FFC971"><circle cx="1076" cy="158" r="5"/><circle cx="1071" cy="90" r="3"/></g>
+<g fill="#75E7C5"><circle cx="1057" cy="77" r="4"/><circle cx="1121" cy="118" r="6"/></g>
 </svg>

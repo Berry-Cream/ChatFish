@@ -1,4 +1,4 @@
-# ChatFish
+# ~~FatFish~~ ChatFish
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -93,6 +93,6 @@ Read [how to choose an action](decisions/README.md), [57 reference actions](deci
 
 ## Preview and license
 
-**0.1.0-rc.3** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
+**0.1.0-rc.4** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
 
 New code and documentation use the source-available [MIT + NO CLAUDE 1.0](LICENSE) license (`LicenseRef-MITNC-1.0`). See [The Shop’s guidance](https://github.com/the-shop/mitnc). Material in the [initial commit](LICENSE.initial-MIT) retains its original MIT license. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI is installed separately under its own license.
