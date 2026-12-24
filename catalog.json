@@ -318,5 +318,397 @@
     "en": "AGENTS.md",
     "zh-CN": "AGENTS.zh-CN.md",
     "ja": "AGENTS.ja.md"
-  }
+  },
+  "skills": [
+    {
+      "id": "chatfish-change-log",
+      "version": "0.1.0",
+      "path": "skills/chatfish-change-log",
+      "title": "Keep a history of changes",
+      "description": "When progress, scope or a decision changes, record only the new facts and deviations while preserving earlier entries.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "记录变化并保留历史",
+          "description": "进展、范围或决定发生变化时，只记录新增事实和偏离情况，保留此前的历史条目。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "履歴を残しながら変更点を記す",
+          "description": "進捗、範囲、判断が変わったときに、過去の記録を残したまま、新しい事実と計画との差分だけを記録します。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "eaa92f581fcf55fb141efa27181a698b99a93dcbdcc0861a493f2c28dd2b6827",
+        "SKILL.md": "d1ca68f8f0e8c7183846ca9a090d2f117371703f5357581c8ae3c08cc6748c06",
+        "SKILL.zh-CN.md": "c2c2cdfb486d1ce951b2305fc1cde478ea77624d3b37956c65c58c3b9b441eea"
+      }
+    },
+    {
+      "id": "chatfish-context-check",
+      "version": "0.1.0",
+      "path": "skills/chatfish-context-check",
+      "title": "Decide whether the current conversation can continue",
+      "description": "Assess context pressure before deciding whether to retain or hand off a conversation.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "判断是否继续当前对话",
+          "description": "依据实际的上下文压力判断保留当前对话还是准备换班。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "現在の会話を続けられるか判断する",
+          "description": "観察できる文脈の負荷をもとに、現在の会話を続けるか引き継ぐかを判断します。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "b7b047508931fe002e9e51de5856a2d7d52729044548f88c301a42aadab8b088",
+        "SKILL.md": "bf47b76dddea30e2171947a3ba08d2cb600eeaa313a959ddb236b4b0c7bb335b",
+        "SKILL.zh-CN.md": "2cb584c72f2f22defc872453d2d959aa8faa7f9bf85fb85c645a01f3742c9005"
+      }
+    },
+    {
+      "id": "chatfish-evidence-trace",
+      "version": "0.1.0",
+      "path": "skills/chatfish-evidence-trace",
+      "title": "Trace a claim to its evidence",
+      "description": "When reviewing a design or a completion claim, trace each assumption through implementation, measurement and acceptance to identify missing evidence.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "逐项追踪结论的证据",
+          "description": "审查设计或完成声明时，从假设追踪到实现、实测和验收，定位缺失的证据。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "結論の根拠をたどる",
+          "description": "設計の妥当性や完了報告を確認するときに、仮説から実装、実測、受け入れ判定までをたどり、不足している証拠を特定します。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "5fb8b8fb63d62e1bcbd280a23ee47fb8342b59ef85a74763db3dc39061d3b243",
+        "SKILL.md": "d0bd363e26a834aa8f155240891de5a5dcb3ba1801e5eab0e75c93880168df37",
+        "SKILL.zh-CN.md": "cd682a071cc87cbcd99b75a92310910568eb4327e8cb438768e8d53106a9991a"
+      }
+    },
+    {
+      "id": "chatfish-execution-channel",
+      "version": "0.1.0",
+      "path": "skills/chatfish-execution-channel",
+      "title": "Prepare an isolated delivery channel",
+      "description": "Prepare an authorized worker exchange when a scoped task, its notification and the returned artifacts must remain separate.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "隔离执行通道",
+          "description": "将限定范围的任务交给获准的执行者，并分开处理内部任务单、通知和交付文件时使用。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "実行依頼と納品を分離する",
+          "description": "範囲を限定した作業を許可された実行者に渡し、内部の依頼票、通知、納品物を分けて扱うときに使います。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "09479df38d4a24f76c16fb0c2e92bd774cee4ad2a3abb67fb3ef84810b37b914",
+        "SKILL.md": "c4a485c857a14ab9fbe77dd2de2dea7122d2b8dae19d09225c677661b0b51d8c",
+        "SKILL.zh-CN.md": "3fd75f7f09c0f626ab878091a76546080f74e64878e00c2b1dc99498e23c5f9d"
+      }
+    },
+    {
+      "id": "chatfish-permission-handoff",
+      "version": "0.1.0",
+      "path": "skills/chatfish-permission-handoff",
+      "title": "Transfer responsibility without duplicate dispatch",
+      "description": "Coordinate a change of lead or sender when two sessions could otherwise issue the same task.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "移交职责并防止重复派单",
+          "description": "主控或通知人换班，两个会话可能对同一事项重复派单时使用。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "重複依頼を防ぎながら担当を交代する",
+          "description": "責任者や送信者が交代し、二つの会話から同じ依頼を出すおそれがある場合に使います。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "5582bab9936b670bbd484715e028080fbb0dd3ade25d6bf4912a1e3c2da00f41",
+        "SKILL.md": "8b9997a2356f9e9ac90c2984be4894979def7a679a8ac853fb090039a13a48b9",
+        "SKILL.zh-CN.md": "9d1f182b416a777fe6958eb58d4b3b721395c48b3bad1bb45f01c39065f179b9"
+      }
+    },
+    {
+      "id": "chatfish-review-delivery",
+      "version": "0.1.0",
+      "path": "skills/chatfish-review-delivery",
+      "title": "Delivery review",
+      "description": "Use when validating a delivery through focused checks and independent QA before deciding whether to return or integrate it",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "交付审查",
+          "description": "当需要专项验证和独立质检并决定退修或集成具体交付件时使用",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "成果物のレビュー",
+          "description": "個別検証と独立した QA で成果物を確認し差し戻すか統合するかを判断するときに使う",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "ddc3521d5e23254b42573c000d30215c4020562fccbb90195925197d29362202",
+        "SKILL.md": "b815008bc5c81dfd868f86dfddd31e6cd9c75e89e46a9cfaab4bf2f11315e3c8",
+        "SKILL.zh-CN.md": "66fd7d385a5d5e1f2b45e0d3d208fd82de89ad0c7a0d0fba060629d89b964968"
+      }
+    },
+    {
+      "id": "chatfish-revision-request",
+      "version": "0.1.0",
+      "path": "skills/chatfish-revision-request",
+      "title": "Request a bounded revision",
+      "description": "Prepare a traceable correction after a confirmed defect when the original assignment allows rework.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "编写有边界的退修单",
+          "description": "已确认交付缺陷且原任务允许退修时，编写能追溯原版本和剩余额度的修订单。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "範囲を限定した修正依頼",
+          "description": "納品物の不具合が確認され、元の依頼で修正が許可されている場合に、履歴を追跡できる修正票を作ります。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "a4fc474b3c9243292f87f73bbaea0ef64c1cd077e6d7c8c29312ea84dc14a5fb",
+        "SKILL.md": "fefe5c5d87753eb23d0c89acf9201d9cc3c3344fe8c77c842237d68f35a4a876",
+        "SKILL.zh-CN.md": "3598633c67ff431abffdf6d52f9137e98ede67eb0925d947b3e7e9adb68d8ebc"
+      }
+    },
+    {
+      "id": "chatfish-role-coordination",
+      "version": "0.1.0",
+      "path": "skills/chatfish-role-coordination",
+      "title": "Coordinate work across roles",
+      "description": "Coordinate roles using verified summaries and dependencies with one writer per artifact and fewer interruptions.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "按角色协调分工",
+          "description": "主控根据经核实的摘要和依赖协调角色，确保每份成果单一写入并减少唤醒。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "役割間の作業を調整する",
+          "description": "確認済みの要約と依存関係から役割分担を調整し、成果物ごとの編集担当を一人に絞って呼び出しを減らします。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "c869a10c34d1bfce87d099ed12335732d49499aa8fdcfd52af75200f3ab7a3b5",
+        "SKILL.md": "c9609e2e6e8aff37d492258a1df8db879cb09c8d7e252057052aa464ed66d2ef",
+        "SKILL.zh-CN.md": "e1fddf347573d1460e30f264d6a504cb4a693f586ea4f768835820dacca6fbdb"
+      }
+    },
+    {
+      "id": "chatfish-session-resume",
+      "version": "0.1.0",
+      "path": "skills/chatfish-session-resume",
+      "title": "Resume work in a new conversation",
+      "description": "Use a checkpoint to take over an unfinished conversation, check for stale claims and identify the next authorized action.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "在新对话中接手任务",
+          "description": "新对话依据接手卡继续未完工作时，核对版本、证据与在途操作，确定下一步可以做什么。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "新しい会話で作業を引き継ぐ",
+          "description": "引き継ぎ票を使って未完の作業を再開し、古い情報や進行中の操作を確認して、次に実行できることを判断します。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "b9f34e087e1d9d8f840c8475019c49251cf695cef62c03baa2da1b3577ca09d7",
+        "SKILL.md": "1a3a30d66301d540be000d8d392fd5c84ea18e17347b7d1f29dcd189ace9b3ee",
+        "SKILL.zh-CN.md": "3a9cb393b3f1a2b216f3ce9a2e7e41d670f1371eab5f8b86a007998ec59dffe6"
+      }
+    },
+    {
+      "id": "chatfish-session-summary",
+      "version": "0.1.0",
+      "path": "skills/chatfish-session-summary",
+      "title": "Summarize a session for its successor",
+      "description": "Create a compact handoff when work pauses, context fills up or a new chat must continue an unfinished task.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "为新对话整理接手摘要",
+          "description": "任务暂停、上下文过长或需要新对话继续未完工作时，生成简短且可核验的接手卡。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "次の会話に引き継ぐ要約を作る",
+          "description": "作業を中断するとき、文脈が長くなったとき、新しい会話で未完の作業を続けるときに、検証できる短い引き継ぎ票を作成します。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "6ceb0ded6d1b8da23dc76774820ba03581e74ecf0e6737d1aefb3db4bbaccf49",
+        "SKILL.md": "b7115129cd49b2e17fc180d09f780312422d701dc2bde8a04ae1a2cb052c9d16",
+        "SKILL.zh-CN.md": "dad7270a52f6a78e52822755866ec698334b75e87bc7e33f55ff8497b8caeadd"
+      }
+    },
+    {
+      "id": "chatfish-stage-closeout",
+      "version": "0.1.0",
+      "path": "skills/chatfish-stage-closeout",
+      "title": "Close a stage and review active conversations",
+      "description": "Close a stage using evidence from actual participants and assess each active conversation for retention or archival.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "完成阶段收尾并评估现役会话",
+          "description": "按实际参与记录收尾，并逐个评估现役会话是否保留或归档。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "段階を締めくくり活動中の会話を見直す",
+          "description": "実際の参加記録をもとに段階を締めくくり、活動中の会話ごとに継続かアーカイブかを判断します。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "857fa6fcb3ff483b8f022d68c25e39a0bd311dddaa1b1ea3d4b99168d7ffc7a4",
+        "SKILL.md": "47a7b55b9dd56c1a984a0a8d423d21cd44fc498aa51c7764cf39e95d735fc833",
+        "SKILL.zh-CN.md": "4abff0b66a42a5ea180f879cd0cebaa08e9a4ff43f316b3cc7878e3d251be4bd"
+      }
+    },
+    {
+      "id": "chatfish-task-card",
+      "version": "0.1.0",
+      "path": "skills/chatfish-task-card",
+      "title": "Task cards",
+      "description": "Use when dividing an outcome into dependent assignments and defining one writer and a reviewable receipt for each deliverable",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "任务单",
+          "description": "当需要按依赖切分交付工作并为每项产物指定唯一写入者和可核验回执时使用",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "タスクカード",
+          "description": "成果を依存関係ごとに分割し各成果物の書き込み担当者と検証できる報告を決めるときに使う",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "2a1fb8ecc0bd0bc8fd2cb2483d6e9565acc81ea5f9f2a51932c9525a14f29765",
+        "SKILL.md": "30ed8bbca5661177696e8100ad373dc12501fd2259f043af1650237d5f4ff1d9",
+        "SKILL.zh-CN.md": "5a120a788d36ce0c527eee914adb4e450929e0b5866e13e5a350c9e265a6d8b4"
+      }
+    },
+    {
+      "id": "chatfish-task-receipt",
+      "version": "0.1.0",
+      "path": "skills/chatfish-task-receipt",
+      "title": "Report a task result",
+      "description": "Turn a worker result or partial delivery into a six-field receipt a coordinator can verify without replaying the session.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "交回任务结果",
+          "description": "执行者需要把成果或部分交付整理成六项可核验回执，让协调人不必重读整段对话时使用。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "作業結果の報告",
+          "description": "担当者が成果や途中の納品を六項目にまとめ、調整役が会話全体を読み直さずに検証できるようにします。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "0f968d0c723f0eba34d843232714236f28e0e33d11f2386a0033b395c2710d9e",
+        "SKILL.md": "40ca24bd6bb494c159b56b3ad5236759efb9e6d4fb45a10c52fd2ce195d60165",
+        "SKILL.zh-CN.md": "66383ad8e177741b7f53250868955feea067eb97509e09fe8d184d1e3917486e"
+      }
+    },
+    {
+      "id": "chatfish-wait-receipt",
+      "version": "0.1.0",
+      "path": "skills/chatfish-wait-receipt",
+      "title": "Bounded waiting and receipts",
+      "description": "Use when waiting for a delegated result or background job with a deadline and checking that evidence belongs to the intended run",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "有界等待与回执",
+          "description": "当需要在期限内等待委派结果或后台作业并核验回执是否属于指定运行时使用",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "期限付きの待機と受領確認",
+          "description": "委任した作業やバックグラウンド処理を期限付きで待ち対象の実行に一致する証拠を確認するときに使う",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "2b8d5964533473886d0d40e4afc7becdbaa899e256a0c7bd4ea50c85084a5b5f",
+        "SKILL.md": "8bc9ff81a4d938abc3f7a08a9a3a4839b22f0ae8cf4d95a8ef381bf394043ae5",
+        "SKILL.zh-CN.md": "c1abe3ef6a3dae70ec265c87f1f0d94cf3f16b039d5a4140b996f5bfa3dbca8a"
+      }
+    },
+    {
+      "id": "chatfish-workspace-check",
+      "version": "0.1.0",
+      "path": "skills/chatfish-workspace-check",
+      "title": "Check the workspace and revision",
+      "description": "Before editing, testing or handing off work, verify the target workspace, revision and local changes so unrelated work stays separate.",
+      "guide": "SKILL.md",
+      "locales": {
+        "zh-CN": {
+          "title": "核对工作区和版本",
+          "description": "编辑、测试或移交前，核对目标工作区、版本和本地改动，避免覆盖其他工作。",
+          "guide": "SKILL.zh-CN.md"
+        },
+        "ja": {
+          "title": "作業場所と版を確認する",
+          "description": "編集、テスト、引き継ぎの前に、作業場所、版、ローカルの変更を確認し、他の作業との混在を防ぎます。",
+          "guide": "SKILL.ja.md"
+        }
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "SKILL.ja.md": "ce2e0b11f009bd41e3e9d333c3fd8a4389991c2f895d62bed17bf5c97b1033b6",
+        "SKILL.md": "1f7998091ea3816aa7dd0344c62bf3d7c101dce536d8dd39915b9339b20cdfd1",
+        "SKILL.zh-CN.md": "ec3b738022018a7580f07a588507785d54b70ed3581d8f9898e49e3d5c16cf7c"
+      }
+    }
+  ]
 }

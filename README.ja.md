@@ -6,6 +6,10 @@
 
 > A Chat Bot based on DeepSeek Harness and ChatGpt CLI
 
+## 別の会話で作業を続ける
+
+[15 個の作業スキルから選べます](skills/README.ja.md)。通常の引き継ぎでは、[前の会話で要約を作成](skills/chatfish-session-summary/SKILL.ja.md)し、[新しい会話で確認して再開](skills/chatfish-session-resume/SKILL.ja.md)します。どちらも単独で利用でき、Git、アカウント連携、会話管理ツールは不要です。
+
 ## お使いの DeepSeek Harness に合うツールを選ぶ
 
 まず、やりたいことから選んでください。各フォルダーは単独で使える DSH プラグインです。必要なものだけを選べます。どれも ChatGPT CLI は不要です。カタログを読むだけでインストールが始まることはありません。

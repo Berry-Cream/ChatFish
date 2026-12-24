@@ -6,6 +6,10 @@
 
 > A Chat Bot based on DeepSeek Harness and ChatGpt CLI
 
+## 换一个对话继续做
+
+[从 15 个工作流技能中选择](skills/README.zh-CN.md)。普通交接可以先在[旧对话整理摘要](skills/chatfish-session-summary/SKILL.zh-CN.md)，再在[新对话核验接手](skills/chatfish-session-resume/SKILL.zh-CN.md)。两份都可以独立使用，无需 Git、账号绑定或会话管理工具。
+
 ## 为已有的 DeepSeek Harness 挑选工具
 
 从一个想解决的问题开始，只选需要的工具。每个目录都是一个独立插件，可以只保留其中一个。这四个工具都不需要 ChatGPT CLI。没有总安装程序，也没有默认启用项。

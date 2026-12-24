@@ -19,7 +19,8 @@ const dirs = files('plugins').filter(e => e.isDirectory()).map(e => e.name);
 assert.equal(catalog.defaultLanguage, 'en');
 assert.deepEqual(catalog.languages, languages);
 assert.deepEqual(dirs.sort(), catalog.plugins.map(p => p.id).sort());
-const docs = ['README', 'AGENTS', 'CLAUDE', 'agent-replies/README',
+const docs = ['README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
+  ...catalog.skills.map(s => s.path + '/SKILL'),
   ...catalog.plugins.map(p => p.path + '/README')];
 
 for (const stem of docs) {
@@ -57,6 +58,37 @@ for (const lang of languages) {
   assert(read(page('README', lang)).includes('(' + guide + ')'));
 }
 
+const installed = files('skills').filter(f => f.isDirectory()).map(f => f.name);
+assert.deepEqual(installed.sort(), catalog.skills.map(s => s.id).sort());
+for (const skill of catalog.skills) {
+  assert.match(skill.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  assert.equal(skill.path, 'skills/' + skill.id);
+  const dir = skill.path + '/';
+  const expected = ['LICENSE', ...languages.map(lang => page('SKILL', lang))].sort();
+  assert.deepEqual(readdirSync(root + dir).sort(), expected);
+  assert.deepEqual(Object.keys(skill.sha256).sort(), expected);
+  assert.equal(read(dir + 'LICENSE'), read('LICENSE'));
+  for (const name of expected) {
+    const bytes = readFileSync(root + dir + name);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), skill.sha256[name], dir + name);
+  }
+  for (const lang of languages) {
+    const meta = local(skill, lang);
+    const file = page('SKILL', lang);
+    const body = read(dir + file);
+    assert.equal(meta.guide, file);
+    const header = body.match(/^---\nname: ([\w-]+)\ndescription: (.+)\n---\n+# (.+)\n/);
+    assert(header, 'Invalid frontmatter in ' + dir + file);
+    assert.equal(header[1], skill.id);
+    assert.equal(header[2].replace(/^"|"$/g, ''), meta.description);
+    assert.equal(header[3], meta.title);
+    assert(read(page('skills/README', lang)).includes('(' + skill.id + '/' + file + ')'));
+    for (const stem of ['README', 'AGENTS']) {
+      assert(read(page(stem, lang)).includes('(' + page('skills/README', lang) + ')'));
+    }
+  }
+}
+
 for (const plugin of catalog.plugins) {
   const dir = plugin.path + '/';
   const pkg = JSON.parse(read(dir + 'package.json'));
@@ -87,4 +119,4 @@ for (const plugin of catalog.plugins) {
     assert.deepEqual(shell, commands, 'Install and remove commands in ' + file);
   }
 }
-console.log('Verified ' + docs.length * languages.length + ' pages, 3 forms and ' + dirs.length + ' plugin manifests.');
+console.log('Verified ' + docs.length * languages.length + ' pages, 3 forms, ' + dirs.length + ' plugins and ' + installed.length + ' skills.');

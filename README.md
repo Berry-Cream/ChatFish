@@ -6,9 +6,13 @@
 
 > A Chat Bot based on DeepSeek Harness and ChatGpt CLI
 
+## Continue in another conversation
+
+[Choose from 15 workflow skills](skills/README.md). For an ordinary handoff, start with [a summary in the old chat](skills/chatfish-session-summary/SKILL.md) and [verification in the new chat](skills/chatfish-session-resume/SKILL.md). You can use either guide on its own. No Git repository, account link or session manager is required.
+
 ## Pick a tool for your existing DeepSeek Harness
 
-Start with a task. Each folder below is a standalone DSH plugin. Pick one, try several, or skip them all. None of these tools requires the ChatGPT CLI. Reading the catalog installs nothing.
+Start with a task. Each folder in this table is a standalone DSH plugin. Pick one, try several, or skip them all. None of these tools requires the ChatGPT CLI. Reading the catalog installs nothing.
 
 | What do you need? | Tool | What it does |
 |---|---|---|
