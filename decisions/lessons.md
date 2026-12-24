@@ -78,6 +78,8 @@ Keep the previous checkpoint until a complete replacement passes validation. Pre
 
 **Experiment**　A truncated summary was withheld and a later attempt succeeded. In an isolated trial of [ranxianglei’s billion-context](https://github.com/ranxianglei/billion-context) 0.1.207, restoration returned omitted text but the next model request hit a budget check. The trial did not validate a final answer or become a bundled dependency.
 
+[Walk through a recovery](context.md)
+
 ### L12 · Can you still review a missing attachment?
 
 When the original file has expired, align previously read pages by their original offset units. Check that overlaps agree, identify gaps and label the result as recovered text. Never fill missing characters from a summary.

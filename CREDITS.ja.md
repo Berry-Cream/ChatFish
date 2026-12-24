@@ -11,6 +11,35 @@ Copyright © 2026 Berry-Cream。[ChatFish のライセンス](LICENSE)と [The S
 - DeepSeek AI が保守する [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) は別途インストールするプラグインホストです。[Node.js プロジェクトと貢献者](https://github.com/nodejs/node/blob/main/LICENSE)が JavaScript ランタイムを提供しています。永続化ツールは `node:sqlite` 経由で [SQLite](https://sqlite.org/copyright.html) を使います。
 - [第2の役割のガイド](decisions/second-role.ja.md)では [OpenAI の Codex CLI](https://github.com/openai/codex) を使った連携を紹介しています。サービスのアカウントは例に含まれません。
 
+## プラグインごとの出典
+
+12 個のプラグインは Berry-Cream が ChatFish 用に実装しました。DeepSeek AI の DSH インターフェースを使い、Node.js 上で動作します。第 3 列は関連する設計の参考や連携例です。横線は個別の参考元が確認できなかった項目です。
+
+| プラグイン | 実行時 API | 関連する資料 |
+|---|---|---|
+| [グループの話題と参加者](plugins/thread-focus/README.ja.md) | JavaScript | — |
+| [関心の絞り込み](plugins/interest-filter/README.ja.md) | JavaScript | — |
+| [計画と伝言メモの確認](plugins/plan-review/README.ja.md) | JavaScript | Yuuyuko-uu (dsh-speak-up) |
+| [表現の重複チェック](plugins/expression-check/README.ja.md) | JavaScript | Nozzi2455 (fishtalk) |
+| [第二の話し手](plugins/second-role/README.ja.md) | JavaScript | OpenAI Codex CLI* |
+| [長文ノート](plugins/notebook/README.ja.md) | node:sqlite | — |
+| [読書棚](plugins/bookshelf/README.ja.md) | node:sqlite | — |
+| [事実の訂正と撤回](plugins/memory-revisions/README.ja.md) | node:sqlite | Yuuyuko-uu (dsh-fish-memory) |
+| [四則演算](plugins/arithmetic/README.ja.md) | JavaScript | — |
+| [テキストの変更箇所](plugins/text-diff/README.ja.md) | JavaScript | — |
+| [字幕検索](plugins/subtitle-search/README.ja.md) | JavaScript | — |
+| [フレームの抽出時刻](plugins/frame-times/README.ja.md) | JavaScript | SAOS-3624 (dsh-see-now) |
+
+\* 第二の役割は質問を用意し、モデルとの接続は任意です。フレーム用のプラグインは時刻だけを計算します。事実の訂正履歴はローカルに保存します。
+
+[57 件の参考例と出典](decisions/routes.ja.md) · [文脈の管理](decisions/context.ja.md) · [15 件の作業手順](skills/README.ja.md)
+
+作業手順はプロジェクトの協働経験をもとに、OpenAI の[作業設計](https://learn.chatgpt.com/guides/best-practices)と[プロンプトの手引き](https://learn.chatgpt.com/docs/prompting)を参考にしました。以下は連携先で使うもので、プラグインに同梱していません。
+
+- 記憶の検索 — [BAAI · BGE](https://huggingface.co/BAAI/bge-small-zh-v1.5) · [Xenova · ONNX](https://huggingface.co/Xenova/bge-small-zh-v1.5)
+- 画像と動画 — [Pillow](https://github.com/python-pillow/Pillow) · [FFmpeg](https://ffmpeg.org/) · [SWHL / RapidAI · RapidOCR](https://github.com/RapidAI/RapidOCR) · [OpenAI · Whisper](https://github.com/openai/whisper) · [Guillaume Klein / SYSTRAN · faster-whisper](https://github.com/SYSTRAN/faster-whisper)
+- 検索設定 — [nodeca · js-yaml](https://github.com/nodeca/js-yaml)
+
 ## 事例の背景にあるプロジェクト
 
 [場面別ガイド](decisions/routes.ja.md)はより広いシステムを扱っています。ここでは設計の参考や連携例の出典を示します。このリポジトリで提供するパッケージは[カタログ](catalog.json)をご覧ください。

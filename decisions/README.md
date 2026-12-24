@@ -12,6 +12,8 @@ These notes describe extensions built around an existing DSH installation. They 
 
 [Lessons from building a conversational agent](lessons.md)
 
+[Managing long conversations](context.md)
+
 ## 1. Two conversations in one group
 
 A asks about a telescope. B discusses dinner. C quotes A and asks about a lens. A adds “for travel”. Reply to the lens discussion using A’s clarification. Dinner stays available for later. A burst of dinner messages must not keep restarting the wait for clarification.

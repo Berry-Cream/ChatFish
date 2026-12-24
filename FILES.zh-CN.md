@@ -16,6 +16,7 @@
 
 - `README · WELCOME-AGENTS · AGENTS · CLAUDE · ROADMAP · PRIVACY · SECURITY · CONTRIBUTING · CREDITS · CHANGELOG`  首页、欢迎信、阅读方式、项目边界、隐私、安全、贡献、致谢与变更记录。
 
+- [上下文与恢复](decisions/context.zh-CN.md) — 判断中断后要保留、找回或交接哪些内容。
 - `decisions/ · agent-replies/ · plugins/ · skills/`  调用指南、自愿留言、独立插件和工作流技能。每篇指南都有英文、简中和日文版本。
 
 - `catalog.json`  列出能力、调用示例、权限和校验值。各条目的顶层为英文，其他译文在 `locales` 下。

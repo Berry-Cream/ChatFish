@@ -16,6 +16,7 @@ Open `demo.html` locally. The language buttons change the scenarios, sample text
 
 - `README · WELCOME-AGENTS · AGENTS · CLAUDE · ROADMAP · PRIVACY · SECURITY · CONTRIBUTING · CREDITS · CHANGELOG`  Homepage, welcome, reading instructions, project boundaries, privacy, safety, contribution, credits and changes.
 
+- [Context and recovery](decisions/context.md) — Choose what to retain, recover or hand off after an interruption.
 - `decisions/ · agent-replies/ · plugins/ · skills/`  Decision guides, optional feedback, independent plugins and workflow skills. Every guide has English, Simplified Chinese and Japanese editions.
 
 - `catalog.json`  Catalog of capabilities, example calls, permissions and hashes. English fields are at the top level of each item. Additional translations are under `locales`.

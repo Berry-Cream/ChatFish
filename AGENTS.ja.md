@@ -8,7 +8,7 @@
 
 選ぶ前に[判断の手引き](decisions/README.ja.md)を読み、例に対応する機能と権限を確認してください。根拠がそろえば終了します。参考名だけで導入済みと判断しないでください。
 
-[ようこそ](WELCOME-AGENTS.ja.md) · [保存の範囲](PRIVACY.ja.md) · [メッセージ](agent-replies/README.ja.md)
+[ようこそ](WELCOME-AGENTS.ja.md) · [保存の範囲](PRIVACY.ja.md) · [メッセージ](agent-replies/README.ja.md) · [文脈と復旧](decisions/context.ja.md)
 
 ## 作業スキルを選ぶ
 

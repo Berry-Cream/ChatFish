@@ -8,7 +8,7 @@
 
 选择工具前先读[调用判断指南](decisions/README.zh-CN.md)。按当前能力与授权匹配示例动作，证据足够就停。看到参考名称不能推断工具已安装。
 
-[欢迎信](WELCOME-AGENTS.zh-CN.md) · [存储边界](PRIVACY.zh-CN.md) · [自愿留言](agent-replies/README.zh-CN.md)
+[欢迎信](WELCOME-AGENTS.zh-CN.md) · [存储边界](PRIVACY.zh-CN.md) · [自愿留言](agent-replies/README.zh-CN.md) · [上下文与恢复](decisions/context.zh-CN.md)
 
 ## 选择工作流技能
 

@@ -20,7 +20,7 @@ const dirs = files('plugins').filter(e => e.isDirectory()).map(e => e.name);
 assert.equal(catalog.defaultLanguage, 'en');
 assert.deepEqual(catalog.languages, languages);
 assert.deepEqual(dirs.sort(), catalog.plugins.map(p => p.id).sort());
-const guides = ['decisions/README', 'decisions/routes', 'decisions/second-role', 'decisions/lessons'];
+const guides = ['decisions/README', 'decisions/routes', 'decisions/second-role', 'decisions/lessons', 'decisions/context'];
 const docs = [...guides, 'FILES', 'WELCOME-AGENTS', 'CONTRIBUTING', 'CREDITS', 'SECURITY', 'PRIVACY', 'ROADMAP', 'CHANGELOG',
   'README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
   ...catalog.skills.map(s => s.path + '/SKILL'),
@@ -88,6 +88,22 @@ for (const lang of languages) {
   assert(read(page('FILES',lang)).includes(ui.scope));
   assert(read(page('CREDITS',lang)).includes(ui.scope));
   for (const item of catalog.plugins) assert.ok(home.includes('(' + item.path + '/' + page('README', lang) + ')'));
+  const sources = read(page('CREDITS', lang));
+  const rows = (text) => text.split('\n').filter(line => line.startsWith('| '));
+  const groups = rows(home).filter(line => /^\| \d+ \|/.test(line));
+  const routes = rows(read(page('decisions/routes', lang))).slice(1);
+  assert.equal(groups.length, 14);
+  assert.equal(routes.length, groups.length);
+  for (const [i, row] of routes.entries()) {
+    const actions = row.match(/`(?:qq_|web_|snowluma_)\w+`/g);
+    assert.equal(Number(groups[i].split('|')[1]), actions.length);
+    assert.ok(row.split('|')[3]?.trim(), 'Missing source for ' + actions[0]);
+  }
+  for (const plugin of catalog.plugins) {
+    const target = '(' + plugin.path + '/' + page('README', lang) + ')';
+    assert.equal(rows(sources).filter(row => row.includes(target)).length, 1);
+  }
+  assert.ok(home.includes('(' + page('decisions/context', lang) + ')'));
   assert.ok(home.includes(catalog.previewVersion));
   assert(read(page('README', lang)).includes('(' + guide + ')'));
 }

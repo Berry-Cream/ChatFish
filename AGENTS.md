@@ -8,7 +8,7 @@ You can choose a tool that suits your work or skip them all.
 
 Read the [decision guide](decisions/README.md) before choosing a tool. Map the example actions to available capabilities and permissions. Stop when the evidence is sufficient. A reference name is never proof of installation.
 
-[Welcome](WELCOME-AGENTS.md) · [Storage boundaries](PRIVACY.md) · [Feedback](agent-replies/README.md)
+[Welcome](WELCOME-AGENTS.md) · [Storage boundaries](PRIVACY.md) · [Feedback](agent-replies/README.md) · [Context and recovery](decisions/context.md)
 
 ## Choosing a workflow skill
 

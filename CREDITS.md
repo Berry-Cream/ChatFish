@@ -11,6 +11,35 @@ Copyright © 2026 Berry-Cream. See the [ChatFish license](LICENSE) and [The Shop
 - DeepSeek AI maintains [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), the separately installed plugin host. The [Node.js project and contributors](https://github.com/nodejs/node/blob/main/LICENSE) provide the JavaScript runtime. The persistent tools use [SQLite](https://sqlite.org/copyright.html) via `node:sqlite`.
 - The [second-role guide](decisions/second-role.md) describes an integration using [OpenAI’s Codex CLI](https://github.com/openai/codex). The example does not include a provider account.
 
+## Sources for each plugin
+
+Berry-Cream wrote the 12 ChatFish implementations for DeepSeek AI’s DSH interface. Each runs on Node.js. The third column identifies a related idea or an optional adapter in the wider workflow. A dash means no additional design source was identified.
+
+| Plugin | Runtime API | Related work |
+|---|---|---|
+| [Thread focus](plugins/thread-focus/README.md) | JavaScript | — |
+| [Interest filter](plugins/interest-filter/README.md) | JavaScript | — |
+| [Plan and memo review](plugins/plan-review/README.md) | JavaScript | Yuuyuko-uu (dsh-speak-up) |
+| [Repeated phrasing](plugins/expression-check/README.md) | JavaScript | Nozzi2455 (fishtalk) |
+| [Second role](plugins/second-role/README.md) | JavaScript | OpenAI Codex CLI* |
+| [Notebook](plugins/notebook/README.md) | node:sqlite | — |
+| [Bookshelf](plugins/bookshelf/README.md) | node:sqlite | — |
+| [Fact revisions](plugins/memory-revisions/README.md) | node:sqlite | Yuuyuko-uu (dsh-fish-memory) |
+| [Arithmetic](plugins/arithmetic/README.md) | JavaScript | — |
+| [Text changes](plugins/text-diff/README.md) | JavaScript | — |
+| [Subtitle search](plugins/subtitle-search/README.md) | JavaScript | — |
+| [Frame timing](plugins/frame-times/README.md) | JavaScript | SAOS-3624 (dsh-see-now) |
+
+\* The second role prepares a question. Connecting a provider is optional. Frame timing only computes timestamps. The memory plugin writes revision history locally.
+
+[57 actions and their sources](decisions/routes.md) · [Keeping context](decisions/context.md) · [15 workflow skills](skills/README.md)
+
+The skills adapt project coordination practices with guidance from OpenAI on [task design](https://learn.chatgpt.com/guides/best-practices) and [prompting](https://learn.chatgpt.com/docs/prompting). The following supporting projects belong to the wider integration. Installing a ChatFish plugin does not install these components.
+
+- Recall — [BAAI · BGE](https://huggingface.co/BAAI/bge-small-zh-v1.5) · [Xenova · ONNX](https://huggingface.co/Xenova/bge-small-zh-v1.5)
+- Images and video — [Pillow](https://github.com/python-pillow/Pillow) · [FFmpeg](https://ffmpeg.org/) · [SWHL / RapidAI · RapidOCR](https://github.com/RapidAI/RapidOCR) · [OpenAI · Whisper](https://github.com/openai/whisper) · [Guillaume Klein / SYSTRAN · faster-whisper](https://github.com/SYSTRAN/faster-whisper)
+- Search configuration — [nodeca · js-yaml](https://github.com/nodeca/js-yaml)
+
 ## Projects behind the examples
 
 The [routes](decisions/routes.md) describe a wider system. These credits explain where its ideas and integration examples came from. The [catalog](catalog.json) lists the packages available here.

@@ -11,6 +11,35 @@
 - DeepSeek AI 维护的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 是需另行安装的插件宿主。[Node.js 项目及贡献者](https://github.com/nodejs/node/blob/main/LICENSE)提供 JavaScript 运行时。持久化工具通过 `node:sqlite` 使用 [SQLite](https://sqlite.org/copyright.html)。
 - [第二角色指南](decisions/second-role.zh-CN.md)介绍了使用 [OpenAI 的 Codex CLI](https://github.com/openai/codex) 接入的方式。示例不含服务商账号。
 
+## 逐项查看插件来源
+
+12 个插件由 Berry-Cream 在 ChatFish 中独立实现，面向 DeepSeek AI 的 DSH 接口，运行于 Node.js。第三列标注相关思路或完整流程可选的适配器。横线表示未查到单独的设计来源。
+
+| 插件 | 运行时接口 | 相关参考 |
+|---|---|---|
+| [群聊话题定位](plugins/thread-focus/README.zh-CN.md) | JavaScript | — |
+| [兴趣筛选](plugins/interest-filter/README.zh-CN.md) | JavaScript | — |
+| [计划与待说备忘复核](plugins/plan-review/README.zh-CN.md) | JavaScript | Yuuyuko-uu (dsh-speak-up) |
+| [表达重复自检](plugins/expression-check/README.zh-CN.md) | JavaScript | Nozzi2455 (fishtalk) |
+| [第二角色](plugins/second-role/README.zh-CN.md) | JavaScript | OpenAI Codex CLI* |
+| [长笔记](plugins/notebook/README.zh-CN.md) | node:sqlite | — |
+| [阅读书架](plugins/bookshelf/README.zh-CN.md) | node:sqlite | — |
+| [事实记忆修订](plugins/memory-revisions/README.zh-CN.md) | node:sqlite | Yuuyuko-uu (dsh-fish-memory) |
+| [四则运算](plugins/arithmetic/README.zh-CN.md) | JavaScript | — |
+| [文本改动定位](plugins/text-diff/README.zh-CN.md) | JavaScript | — |
+| [字幕定位](plugins/subtitle-search/README.zh-CN.md) | JavaScript | — |
+| [视频抽帧时间表](plugins/frame-times/README.zh-CN.md) | JavaScript | SAOS-3624 (dsh-see-now) |
+
+\* 第二角色仅准备问题，模型接入可选。抽帧插件只计算时间点。事实记忆插件在本地记录修订历史。
+
+[57 项能力及分组来源](decisions/routes.zh-CN.md) · [上下文管理](decisions/context.zh-CN.md) · [15 项工作流技能](skills/README.zh-CN.md)
+
+工作流技能整理自项目协作实践，参考 OpenAI 的[任务设计](https://learn.chatgpt.com/guides/best-practices)与[提示指南](https://learn.chatgpt.com/docs/prompting)。以下项目用于外围集成，安装 ChatFish 插件不会一并安装它们。
+
+- 记忆检索 — [BAAI · BGE](https://huggingface.co/BAAI/bge-small-zh-v1.5) · [Xenova · ONNX](https://huggingface.co/Xenova/bge-small-zh-v1.5)
+- 图像与影音 — [Pillow](https://github.com/python-pillow/Pillow) · [FFmpeg](https://ffmpeg.org/) · [SWHL / RapidAI · RapidOCR](https://github.com/RapidAI/RapidOCR) · [OpenAI · Whisper](https://github.com/openai/whisper) · [Guillaume Klein / SYSTRAN · faster-whisper](https://github.com/SYSTRAN/faster-whisper)
+- 检索配置 — [nodeca · js-yaml](https://github.com/nodeca/js-yaml)
+
 ## 示例背后的项目
 
 [场景指南](decisions/routes.zh-CN.md)涉及更广的系统。这里列出其中的设计和接入示例源自何处。本仓库提供的包请查阅[目录](catalog.json)。

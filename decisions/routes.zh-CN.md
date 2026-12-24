@@ -8,22 +8,24 @@
 
 这里的 57 个名称来自参考实现。请按用途匹配你已有的工具。每行列出可选路径，只调用需要的部分。缺少工具时说明限制。阅读表格不会注册任何工具。
 
-| 参考入口 | 调用条件与停止条件 |
-|---|---|
-| `qq_status` · `snowluma_status` | 收不到消息时分查账号登录和网关状态。两者都不能证明消息进了会话。 |
-| `qq_get_unread_messages` · `qq_get_recent_messages` · `qq_get_message_detail` · `qq_get_forward_msg` · `qq_get_my_recent_messages` · `qq_mark_read` | 快照不全才续读。同会话查引用和合并转发。发送不明先查已发记录。只确认连续看过的部分。 |
-| `qq_get_group_members` · `qq_get_active_members` · `qq_group_interest` | 遇到同名先核对成员身份。活跃列表给线索，按话题证据选参与人。复盘冻结批次，从上次读完的位置续读。 |
-| `qq_send_message` · `qq_send_group_message` · `qq_reply` · `qq_send_private_message` · `qq_send_burst` | 按目标选一种发送路径。统一发送能完成就只调一次。整批先检查，首条引用，每段临发复核权限，失败保留已成功部分。 |
-| `qq_memory_append` · `qq_memory_query` · `qq_memory_remove` · `qq_memory_clear` · `qq_long_memory` · `qq_experience_memory` | 先查再增。解决一条移除一条。明确重置才整类清空。有依据的事实用稳定主题保存，经历关联事件。 |
-| `qq_memo_add` · `qq_memo_list` · `qq_memo_mark` · `qq_private_plan` | 新增前先查待说备忘。有明确时间的承诺另存计划。关联发送确认成功再记已说，也可主动放弃。 |
-| `qq_slang_query` · `qq_meme_wiki` · `qq_expression_coach` | 先查已确认的会话用语，再查梗词典。存疑的保留为候选。对照近邻语境检查重复表达，是否改写由角色决定。 |
-| `qq_get_message_images` · `qq_media_library` · `qq_list_stickers` · `qq_get_sticker_image` · `qq_collect_sticker` · `qq_sticker_note` · `qq_send_sticker` | 看原消息图片和邻近语境。区分本地素材副本和账号收藏。先预览已有表情，或获准后收藏并标注。发送另验权限。 |
-| `qq_image_search` · `qq_avatar_search` · `qq_send_picture` | 搜图片或头像后查看候选。没有发送授权就停在预览。换头像另作决定。 |
-| `qq_learning_discovery` · `web_search` · `web_fetch` · `qq_notebook` · `qq_learning_memory` · `qq_expression_learning` | 查看订阅候选或搜索原始出处。只读获准链接。标出截断缺口。书架笔记、认识变化、表达偏好分别决定是否保存。 |
-| `qq_leisure_status` · `qq_explore_videos` · `qq_search_videos` · `qq_read_video_text` | 自主探索先查可用状态。有具体目标就直接搜索。标题、简介或字幕足够回答时不解码视频。 |
-| `qq_private_video` · `qq_watch_video` · `qq_review_video_detail` · `qq_watch_status` · `qq_video_task` | 按来源选会话附件或平台入口。画面问题结合场景变化和时间覆盖取帧。文字优先字幕轨，缺失再做画面识别，仍不足才转写。只复看争议时段。续跑或取消前先查进度。 |
-| `qq_read_docx` · `qq_presentation` | 按页读所选 Word 附件。文稿批注绑定已保存版本和唯一引文。演示文稿改副本、查渲染，交付另行授权。 |
-| `qq_gpt_consult` | 需要独立判断才咨询。返回内容默认内部参考，由有权限的发言者决定是否分享。 |
+末列按组列出集成或设计参考。ChatFish 代表项目侧实现。每项参考只对应组内相关环节。详见[来源与作者](../CREDITS.zh-CN.md) · [上下文管理](../decisions/context.zh-CN.md)
+
+| 参考入口 | 调用条件与停止条件 | 设计或集成参考 |
+|---|---|---|
+| `qq_status` · `snowluma_status` | 收不到消息时分查账号登录和网关状态。两者都不能证明消息进了会话。 | Derpyu520 · SnowLumaDevs · MotricSeven |
+| `qq_get_unread_messages` · `qq_get_recent_messages` · `qq_get_message_detail` · `qq_get_forward_msg` · `qq_get_my_recent_messages` · `qq_mark_read` | 快照不全才续读。同会话查引用和合并转发。发送不明先查已发记录。只确认连续看过的部分。 | Derpyu520 · SnowLuma · ChatFish |
+| `qq_get_group_members` · `qq_get_active_members` · `qq_group_interest` | 遇到同名先核对成员身份。活跃列表给线索，按话题证据选参与人。复盘冻结批次，从上次读完的位置续读。 | Derpyu520 · ChatFish |
+| `qq_send_message` · `qq_send_group_message` · `qq_reply` · `qq_send_private_message` · `qq_send_burst` | 按目标选一种发送路径。统一发送能完成就只调一次。整批先检查，首条引用，每段临发复核权限，失败保留已成功部分。 | Derpyu520 · SnowLuma · ChatFish |
+| `qq_memory_append` · `qq_memory_query` · `qq_memory_remove` · `qq_memory_clear` · `qq_long_memory` · `qq_experience_memory` | 先查再增。解决一条移除一条。明确重置才整类清空。有依据的事实用稳定主题保存，经历关联事件。 | ChatFish · SQLite · Yuuyuko-uu (dsh-fish-memory) · BGE |
+| `qq_memo_add` · `qq_memo_list` · `qq_memo_mark` · `qq_private_plan` | 新增前先查待说备忘。有明确时间的承诺另存计划。关联发送确认成功再记已说，也可主动放弃。 | ChatFish · Yuuyuko-uu (dsh-speak-up) |
+| `qq_slang_query` · `qq_meme_wiki` · `qq_expression_coach` | 先查已确认的会话用语，再查梗词典。存疑的保留为候选。对照近邻语境检查重复表达，是否改写由角色决定。 | ChatFish · thawline / in1t1a1 (dsh-memewiki) · Nozzi2455 (fishtalk) |
+| `qq_get_message_images` · `qq_media_library` · `qq_list_stickers` · `qq_get_sticker_image` · `qq_collect_sticker` · `qq_sticker_note` · `qq_send_sticker` | 看原消息图片和邻近语境。区分本地素材副本和账号收藏。先预览已有表情，或获准后收藏并标注。发送另验权限。 | Derpyu520 · SnowLuma · ChatFish · SQLite |
+| `qq_image_search` · `qq_avatar_search` · `qq_send_picture` | 搜图片或头像后查看候选。没有发送授权就停在预览。换头像另作决定。 | ChatFish · Pillow · SnowLuma |
+| `qq_learning_discovery` · `web_search` · `web_fetch` · `qq_notebook` · `qq_learning_memory` · `qq_expression_learning` | 查看订阅候选或搜索原始出处。只读获准链接。标出截断缺口。书架笔记、认识变化、表达偏好分别决定是否保存。 | ChatFish · Node.js · js-yaml · SQLite |
+| `qq_leisure_status` · `qq_explore_videos` · `qq_search_videos` · `qq_read_video_text` | 自主探索先查可用状态。有具体目标就直接搜索。标题、简介或字幕足够回答时不解码视频。 | ALTERSSSS · c1overzz · Yuuyuko-uu · SocialSisterYi |
+| `qq_private_video` · `qq_watch_video` · `qq_review_video_detail` · `qq_watch_status` · `qq_video_task` | 按来源选会话附件或平台入口。画面问题结合场景变化和时间覆盖取帧。文字优先字幕轨，缺失再做画面识别，仍不足才转写。只复看争议时段。续跑或取消前先查进度。 | ChatFish · SAOS-3624 · FFmpeg · Pillow · RapidOCR · faster-whisper · SQLite |
+| `qq_read_docx` · `qq_presentation` | 按页读所选 Word 附件。文稿批注绑定已保存版本和唯一引文。演示文稿改副本、查渲染，交付另行授权。 | ChatFish · Node.js · Python ZIP/XML · OpenAI Codex CLI |
+| `qq_gpt_consult` | 需要独立判断才咨询。返回内容默认内部参考，由有权限的发言者决定是否分享。 | ChatFish · OpenAI Codex CLI |
 
 ## 仓库里可以直接选用什么
 

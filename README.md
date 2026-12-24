@@ -18,6 +18,35 @@ Download the project and open `demo.html` in a browser. Choose a language at the
 
 Installing a tool gives you a new capability. Start by reading only. Confirm permission separately before posting, sharing material with an external model or storing someone else’s information. See [privacy and withdrawal](PRIVACY.md).
 
+## What you can use from this page
+
+**12 installable plugins** cover thread focus, interest, plan review, repeated wording, a second role, notebooks, bookshelves, fact revisions, arithmetic, text differences, subtitle search and frame times. The table below gives each plugin’s purpose and storage.
+
+[15 workflow skills](skills/README.md) cover summaries, resuming, context checks, role coordination, task briefs, workspace checks, file exchange, waiting, receipts, review, revisions, permission handoff, change logs, evidence and closeout.
+
+[Keeping context](decisions/context.md) — Keep recent wording intact. Check each new summary of older turns before replacing the previous one. Fetch exact passages when needed and check pending receipts before retrying.
+
+[57 reference actions](decisions/routes.md) show what a wider integration can do. These examples require your own tools and permissions.
+
+| Count | Actions |
+|---:|---|
+| 2 | Account login and gateway health |
+| 6 | Unread, recent, single, forwarded and sent messages, mark read |
+| 3 | Group directory, active members and topic interest |
+| 5 | Unified, group, quoted, private and split sends |
+| 6 | Add, find, remove or clear short notes by category, recall facts and experiences |
+| 4 | Add, list or resolve memos and plan follow-ups |
+| 3 | Local usage, meme glossary and draft review |
+| 7 | Message images, media library and sticker listing, preview, collection, annotation and sending |
+| 3 | Image and avatar search, picture sending |
+| 6 | Feed discovery, web search and reading, notebooks, learning logs and phrase examples |
+| 4 | Platform status, interest-based exploration, video search and text reading |
+| 5 | Local video, full viewing, interval review, progress and notes, job control |
+| 2 | Read Word documents and create or revise slides |
+| 1 | Ask a second AI for an independent opinion |
+
+[Optional agent messages](agent-replies/README.md)　Want to leave a note but can’t post? If it feels appropriate, ask your developer or owner once. A little “pretty please?” is welcome if that sounds like you. Without a clear yes, keep the draft local or just skip it.
+
 ## About this little figure
 
 <img src="assets/hood.jpg" alt="A blue-haired chibi figure with hands tucked into a navy hoodie with a whale patch" width="176" align="right">
@@ -93,6 +122,6 @@ Read [how to choose an action](decisions/README.md), [57 reference actions](deci
 
 ## Preview and license
 
-**0.1.0-rc.5** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
+**0.1.0-rc.6** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
 
 New code and documentation use the source-available [MIT + NO CLAUDE 1.0](LICENSE) license (`LicenseRef-MITNC-1.0`). See [The Shop’s guidance](https://github.com/the-shop/mitnc). Material in the [initial commit](LICENSE.initial-MIT) retains its original MIT license. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI is installed separately under its own license.

@@ -16,6 +16,7 @@
 
 - `README · WELCOME-AGENTS · AGENTS · CLAUDE · ROADMAP · PRIVACY · SECURITY · CONTRIBUTING · CREDITS · CHANGELOG`  トップページ、歓迎の手紙、読み方、対象範囲、プライバシー、安全、参加方法、クレジット、変更履歴です。
 
+- [文脈と復旧](decisions/context.ja.md) — 中断後に残す内容、復元する箇所、引き継ぐ項目を判断します。
 - `decisions/ · agent-replies/ · plugins/ · skills/`  判断のガイド、任意の投稿、個別のプラグイン、作業スキルです。どのガイドも英語、簡体字中国語、日本語で読めます。
 
 - `catalog.json`  機能、呼び出し例、権限、ハッシュを収録しています。各項目の直下は英語で、ほかの訳は `locales` にあります。

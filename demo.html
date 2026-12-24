@@ -434,7 +434,7 @@ function display(next){
  lang=next;L=copy[lang];document.documentElement.lang=lang;document.title='ChatFish · '+L.offline;
  for(const b of langs)b.setAttribute('aria-pressed',String(b.lang===lang));
  id('languages').setAttribute('aria-label',L.labels[5]);q('img').alt=L.alt;
- for(const [s,t] of Object.entries({'#badge':L.offline+' · 0.1.0-rc.5','h1':L.title,'#subtitle':L.subtitle,'#about summary':L.hello,'blockquote':L.quote+' — '+L.by,'#note':L.scope,'#mixed':L.mix,'.verdict small':L.labels[2],'#raw summary':L.labels[3],'#reset':L.labels[4],'#choose':L.toolbox+' · '+cards[lang].length,'#index':L.intro,'footer p':L.footer,'#rights':L.scope,'footer summary':L.labels[6]}))set(s,t);
+ for(const [s,t] of Object.entries({'#badge':L.offline+' · 0.1.0-rc.6','h1':L.title,'#subtitle':L.subtitle,'#about summary':L.hello,'blockquote':L.quote+' — '+L.by,'#note':L.scope,'#mixed':L.mix,'.verdict small':L.labels[2],'#raw summary':L.labels[3],'#reset':L.labels[4],'#choose':L.toolbox+' · '+cards[lang].length,'#index':L.intro,'footer p':L.footer,'#rights':L.scope,'footer summary':L.labels[6]}))set(s,t);
  for(const [s,a] of [['#target option',L.options],['#checks span',L.status],['#tabs button',L.tabs]])all(s).forEach((n,i)=>n.textContent=a[i]);
  id('target').setAttribute('aria-label',L.target);
  ['words','draft'].forEach((k,i)=>{

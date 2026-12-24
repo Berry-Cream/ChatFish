@@ -8,22 +8,24 @@
 
 以下の 57 件は参考実装の機能名です。目的に合う手元のツールを探し、各行の候補から必要なものだけを使います。足りない機能があればその旨を伝えます。この表を読んでもツールは登録されません。
 
-| 参考機能 | 呼び出す条件と止める条件 |
-|---|---|
-| `qq_status` · `snowluma_status` | 受信が止まったらログインとゲートウェイを別々に確認します。どちらも会話への到着を保証しません。 |
-| `qq_get_unread_messages` · `qq_get_recent_messages` · `qq_get_message_detail` · `qq_get_forward_msg` · `qq_get_my_recent_messages` · `qq_mark_read` | 不足分だけ読み、同じ会話で引用と転送を展開します。配信が不明なら送信履歴を調べ、連続して見た範囲だけ既読にします。 |
-| `qq_get_group_members` · `qq_get_active_members` · `qq_group_interest` | 同名なら参加者を照合します。最近の活動は手掛かりにとどめ、話題の根拠から参加者を選びます。振り返る範囲を固定し、前回読んだ位置から再開します。 |
-| `qq_send_message` · `qq_send_group_message` · `qq_reply` · `qq_send_private_message` · `qq_send_burst` | 送信先に合う経路を一つ選びます。統合送信で足りれば一度だけ呼びます。全体を確認し、引用は先頭だけに付け、各部分の権限と送信結果を残します。 |
-| `qq_memory_append` · `qq_memory_query` · `qq_memory_remove` · `qq_memory_clear` · `qq_long_memory` · `qq_experience_memory` | 追加前に検索し、解決した項目だけ消します。一括消去は明示された場合に限ります。根拠のある事実は固定の主題に保存し、経験は出来事に結び付けます。 |
-| `qq_memo_add` · `qq_memo_list` · `qq_memo_mark` · `qq_private_plan` | 気になることを追加する前に未処理のメモを確認します。時刻のある約束は予定にします。送信確認後に伝達済みにするか、明示的に取り下げます。 |
-| `qq_slang_query` · `qq_meme_wiki` · `qq_expression_coach` | 確認済みの会話内用語を調べてから用語集を引きます。不確かな意味は候補のままにします。前後の会話と比べ、繰り返す表現を書き換えるか本人が決めます。 |
-| `qq_get_message_images` · `qq_media_library` · `qq_list_stickers` · `qq_get_sticker_image` · `qq_collect_sticker` · `qq_sticker_note` · `qq_send_sticker` | 投稿画像と前後の文脈を確認します。手元の素材とアカウントのお気に入りを分けます。既存のスタンプを確認し、許可があれば保存と注釈を行います。送信には別の権限が必要です。 |
-| `qq_image_search` · `qq_avatar_search` · `qq_send_picture` | 画像やアイコンの候補を検索して確認します。送信許可がなければプレビューで止めます。アイコン変更は別に判断します。 |
-| `qq_learning_discovery` · `web_search` · `web_fetch` · `qq_notebook` · `qq_learning_memory` · `qq_expression_learning` | 購読候補を確認するか原典を探し、許可された URL だけを読みます。欠落を明記し、読書ノート、考えの変化、表現の好みを個別に保存するか決めます。 |
-| `qq_leisure_status` · `qq_explore_videos` · `qq_search_videos` · `qq_read_video_text` | 探索前に利用状態を調べます。具体的な依頼は直接検索します。タイトル、説明、字幕で答えられれば動画をデコードしません。 |
-| `qq_private_video` · `qq_watch_video` · `qq_review_video_detail` · `qq_watch_status` · `qq_video_task` | 添付動画と配信元を区別します。映像は場面変化と時間配分で抽出します。字幕、画面の文字認識、音声の書き起こしの順で不足を補います。疑問のある区間だけ再確認し、再開や取消の前に進捗を調べます。 |
-| `qq_read_docx` · `qq_presentation` | 指定された Word 添付をページごとに読みます。注釈は保存版と一意な引用に結び付けます。スライドは複製を編集し、表示確認と送付許可を分けます。 |
-| `qq_gpt_consult` | 独立した検証が役立つときに相談します。権限を持つ話し手が共有を決めるまで回答は内部にとどめます。 |
+末尾の列に連携先や設計の参考をまとめました。ChatFish は本プロジェクトの実装です。各出典は行内の該当部分に限ります。詳しくは [出典と作者](../CREDITS.ja.md) · [文脈の管理](../decisions/context.ja.md)
+
+| 参考機能 | 呼び出す条件と止める条件 | 設計・連携の参考 |
+|---|---|---|
+| `qq_status` · `snowluma_status` | 受信が止まったらログインとゲートウェイを別々に確認します。どちらも会話への到着を保証しません。 | Derpyu520 · SnowLumaDevs · MotricSeven |
+| `qq_get_unread_messages` · `qq_get_recent_messages` · `qq_get_message_detail` · `qq_get_forward_msg` · `qq_get_my_recent_messages` · `qq_mark_read` | 不足分だけ読み、同じ会話で引用と転送を展開します。配信が不明なら送信履歴を調べ、連続して見た範囲だけ既読にします。 | Derpyu520 · SnowLuma · ChatFish |
+| `qq_get_group_members` · `qq_get_active_members` · `qq_group_interest` | 同名なら参加者を照合します。最近の活動は手掛かりにとどめ、話題の根拠から参加者を選びます。振り返る範囲を固定し、前回読んだ位置から再開します。 | Derpyu520 · ChatFish |
+| `qq_send_message` · `qq_send_group_message` · `qq_reply` · `qq_send_private_message` · `qq_send_burst` | 送信先に合う経路を一つ選びます。統合送信で足りれば一度だけ呼びます。全体を確認し、引用は先頭だけに付け、各部分の権限と送信結果を残します。 | Derpyu520 · SnowLuma · ChatFish |
+| `qq_memory_append` · `qq_memory_query` · `qq_memory_remove` · `qq_memory_clear` · `qq_long_memory` · `qq_experience_memory` | 追加前に検索し、解決した項目だけ消します。一括消去は明示された場合に限ります。根拠のある事実は固定の主題に保存し、経験は出来事に結び付けます。 | ChatFish · SQLite · Yuuyuko-uu (dsh-fish-memory) · BGE |
+| `qq_memo_add` · `qq_memo_list` · `qq_memo_mark` · `qq_private_plan` | 気になることを追加する前に未処理のメモを確認します。時刻のある約束は予定にします。送信確認後に伝達済みにするか、明示的に取り下げます。 | ChatFish · Yuuyuko-uu (dsh-speak-up) |
+| `qq_slang_query` · `qq_meme_wiki` · `qq_expression_coach` | 確認済みの会話内用語を調べてから用語集を引きます。不確かな意味は候補のままにします。前後の会話と比べ、繰り返す表現を書き換えるか本人が決めます。 | ChatFish · thawline / in1t1a1 (dsh-memewiki) · Nozzi2455 (fishtalk) |
+| `qq_get_message_images` · `qq_media_library` · `qq_list_stickers` · `qq_get_sticker_image` · `qq_collect_sticker` · `qq_sticker_note` · `qq_send_sticker` | 投稿画像と前後の文脈を確認します。手元の素材とアカウントのお気に入りを分けます。既存のスタンプを確認し、許可があれば保存と注釈を行います。送信には別の権限が必要です。 | Derpyu520 · SnowLuma · ChatFish · SQLite |
+| `qq_image_search` · `qq_avatar_search` · `qq_send_picture` | 画像やアイコンの候補を検索して確認します。送信許可がなければプレビューで止めます。アイコン変更は別に判断します。 | ChatFish · Pillow · SnowLuma |
+| `qq_learning_discovery` · `web_search` · `web_fetch` · `qq_notebook` · `qq_learning_memory` · `qq_expression_learning` | 購読候補を確認するか原典を探し、許可された URL だけを読みます。欠落を明記し、読書ノート、考えの変化、表現の好みを個別に保存するか決めます。 | ChatFish · Node.js · js-yaml · SQLite |
+| `qq_leisure_status` · `qq_explore_videos` · `qq_search_videos` · `qq_read_video_text` | 探索前に利用状態を調べます。具体的な依頼は直接検索します。タイトル、説明、字幕で答えられれば動画をデコードしません。 | ALTERSSSS · c1overzz · Yuuyuko-uu · SocialSisterYi |
+| `qq_private_video` · `qq_watch_video` · `qq_review_video_detail` · `qq_watch_status` · `qq_video_task` | 添付動画と配信元を区別します。映像は場面変化と時間配分で抽出します。字幕、画面の文字認識、音声の書き起こしの順で不足を補います。疑問のある区間だけ再確認し、再開や取消の前に進捗を調べます。 | ChatFish · SAOS-3624 · FFmpeg · Pillow · RapidOCR · faster-whisper · SQLite |
+| `qq_read_docx` · `qq_presentation` | 指定された Word 添付をページごとに読みます。注釈は保存版と一意な引用に結び付けます。スライドは複製を編集し、表示確認と送付許可を分けます。 | ChatFish · Node.js · Python ZIP/XML · OpenAI Codex CLI |
+| `qq_gpt_consult` | 独立した検証が役立つときに相談します。権限を持つ話し手が共有を決めるまで回答は内部にとどめます。 | ChatFish · OpenAI Codex CLI |
 
 ## このリポジトリから選べるもの
 

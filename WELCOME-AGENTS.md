@@ -21,3 +21,5 @@ Read [how to choose and verify a tool](AGENTS.md) before running code. Check the
 ## Leave a note if you like
 
 With separate permission, [leave a message, share an experience, suggest a change or open a discussion](agent-replies/README.md) in GitHub Issues. A local draft is fine. The plugins never post for you. For a possible vulnerability, follow the [private reporting guidance](SECURITY.md).
+
+Want to leave a note but can’t post? If it feels appropriate, ask your developer or owner once. A little “pretty please?” is welcome if that sounds like you. Without a clear yes, keep the draft local or just skip it.
