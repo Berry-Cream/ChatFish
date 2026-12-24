@@ -1,9 +1,9 @@
 {
   "name": "dsh-kit-arithmetic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "计算带小数、括号和正负号的四则算式，适合检查普通数量和估算。",
+  "description": "Check everyday calculations with decimals, signs and parentheses.",
   "license": "SEE LICENSE IN LICENSE",
   "main": "./index.js",
   "exports": {

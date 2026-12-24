@@ -1,0 +1,90 @@
+// Offline repository checks. Run from any directory with Node.js 24.
+// No plugin code is imported. Review translations for meaning separately.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { posix as path } from 'node:path';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = file => readFileSync(root + file, 'utf8');
+const files = dir => readdirSync(root + dir, { withFileTypes: true })
+  .filter(file => !file.name.startsWith('.') && file.name !== 'node_modules');
+const catalog = JSON.parse(read('catalog.json'));
+const languages = ['en', 'zh-CN', 'ja'];
+const suffix = lang => lang === 'en' ? '' : '.' + lang;
+const page = (stem, lang) => stem + suffix(lang) + '.md';
+const local = (item, lang) => lang === 'en' ? item : item.locales[lang];
+const dirs = files('plugins').filter(e => e.isDirectory()).map(e => e.name);
+assert.equal(catalog.defaultLanguage, 'en');
+assert.deepEqual(catalog.languages, languages);
+assert.deepEqual(dirs.sort(), catalog.plugins.map(p => p.id).sort());
+const docs = ['README', 'AGENTS', 'CLAUDE', 'agent-replies/README',
+  ...catalog.plugins.map(p => p.path + '/README')];
+
+for (const stem of docs) {
+  for (const lang of languages) {
+    const file = page(stem, lang);
+    const body = read(file);
+    const links = [...body.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]);
+    for (const target of languages.filter(other => other !== lang)) {
+      assert(links.includes(path.basename(page(stem, target))), 'Missing language link in ' + file);
+    }
+    for (const link of links) {
+      if (link.startsWith('https://')) continue;
+      const target = path.join(path.dirname(file), link);
+      assert(!target.startsWith('../') && !path.isAbsolute(link), 'Invalid path in ' + file);
+      read(target);
+    }
+    if (stem !== 'agent-replies/README') {
+      assert(body.includes('Claude Code'), 'Missing maintainer notice in ' + file);
+    }
+  }
+}
+
+for (const lang of languages) {
+  const form = 'agent-feedback' + suffix(lang) + '.yml';
+  const feedback = local(catalog.feedback, lang);
+  const guide = page('agent-replies/README', lang);
+  const yaml = read('.github/ISSUE_TEMPLATE/' + form);
+  assert.equal(catalog.instructionsByLanguage[lang], page('AGENTS', lang));
+  assert.equal(feedback.guide, guide);
+  assert(feedback.manualForm.endsWith('?template=' + form));
+  assert(read(guide).includes(feedback.manualForm), 'Wrong form in ' + guide);
+  assert.deepEqual([...yaml.matchAll(/^    id: (\S+)/gm)].map(m => m[1]),
+    ['plugin', 'decision', 'feedback', 'consent'], 'Feedback fields in ' + form);
+  assert.equal((yaml.match(/required: true/g) || []).length, 4);
+  assert(read(page('README', lang)).includes('(' + guide + ')'));
+}
+
+for (const plugin of catalog.plugins) {
+  const dir = plugin.path + '/';
+  const pkg = JSON.parse(read(dir + 'package.json'));
+  assert.equal(pkg.name, plugin.package);
+  assert.equal(pkg.version, plugin.version);
+  assert.equal(pkg.description, plugin.purpose);
+  assert.equal(read(dir + 'LICENSE'), read('LICENSE'));
+  assert.deepEqual(files(dir).map(f => f.name).sort(), Object.keys(plugin.sha256).sort());
+  for (const [file, expected] of Object.entries(plugin.sha256)) {
+    assert.equal(createHash('sha256').update(read(dir + file)).digest('hex'), expected, dir + file);
+  }
+  let commands;
+  for (const lang of languages) {
+    const data = local(plugin, lang);
+    const file = page(dir + 'README', lang);
+    const body = read(file);
+    assert.equal(data.guide, path.basename(file));
+    assert(read(page('README', lang)).includes('(' + file + ')'), 'Wrong guide for ' + file);
+    for (const value of [data.title, data.purpose, data.limits, plugin.tool, plugin.host.testedComponents]) {
+      assert(value && body.includes(value), 'Catalog mismatch in ' + file + ' / ' + value);
+    }
+    const blocks = [...body.matchAll(/```(json|sh)\n([\s\S]*?)\n```/g)];
+    const cases = blocks.filter(m => m[1] === 'json').map(m => JSON.parse(m[2]));
+    assert.deepEqual(cases, [plugin.example.input, plugin.example.expectedJson], 'Example in ' + file);
+    const shell = blocks.filter(m => m[1] === 'sh').map(m => m[2]);
+    assert.equal(shell.length, 2);
+    commands ??= shell;
+    assert.deepEqual(shell, commands, 'Install and remove commands in ' + file);
+  }
+}
+console.log('Verified ' + docs.length * languages.length + ' pages, 3 forms and ' + dirs.length + ' plugin manifests.');

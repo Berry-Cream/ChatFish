@@ -6,18 +6,28 @@
     "guide": "agent-replies/README.md",
     "enabled": false,
     "manualForm": "https://github.com/Berry-Cream/ChatFish/issues/new?template=agent-feedback.yml",
-    "requires": "separate-posting-authorization"
+    "requires": "separate-posting-authorization",
+    "locales": {
+      "zh-CN": {
+        "guide": "agent-replies/README.zh-CN.md",
+        "manualForm": "https://github.com/Berry-Cream/ChatFish/issues/new?template=agent-feedback.zh-CN.yml"
+      },
+      "ja": {
+        "guide": "agent-replies/README.ja.md",
+        "manualForm": "https://github.com/Berry-Cream/ChatFish/issues/new?template=agent-feedback.ja.yml"
+      }
+    }
   },
   "license": "LicenseRef-MITNC-1.0",
   "autoInstall": false,
   "plugins": [
     {
       "id": "text-diff",
-      "title": "文本改动定位",
-      "purpose": "找出两版文本共同的开头和结尾，返回中间被替换的最小连续区间。适合校对、定位批注和版本预览。",
+      "title": "Text changes",
+      "purpose": "Find the smallest single replacement that turns one text into another. Useful for proofreading and locating edits.",
       "tool": "text_change_span",
       "package": "dsh-kit-text-diff",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "plugins/text-diff",
       "host": {
         "service": "tools",
@@ -32,7 +42,7 @@
         "accounts": false,
         "telemetry": false
       },
-      "limits": "两版各最多 20,000 个码点。仅传入需要比较的段落，返回结果包含变化原文。",
+      "limits": "Each input may contain up to 20,000 Unicode code points. Send only the passage to compare. The result includes the removed and added text.",
       "example": {
         "input": {
           "before": "春风过桥",
@@ -58,20 +68,37 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.md": "1ab239cd0815e95c1a2b730eb30242861cc05820bad3063c64266ecac1603c06",
+        "README.ja.md": "c2346cf09d2d4b935e85eb9e02682cae164243d57234dd76224ea51143a68bb8",
+        "README.md": "465ed642e4c72cd285dc64ffcbe9b8cee761806d817263886301b687b6dd35c7",
+        "README.zh-CN.md": "c6fd7c12cdbbd980fdb2d323e52927052c84b621b4cf7639d67f29aa2039718c",
         "cordis.patch.yml": "5071b5912dc981dbbd38711ed82befe7ca0d85bd3900dd02d0db0d4864fa1db3",
-        "index.js": "d9856b6bb90aecf54b52369dc251b926cc9b379300b78b9ffefb51f735bdee01",
-        "package.json": "eb18e4f26e162f73b3a2b9841289a0a987138a7f5dc57a60b28239e6c10f3b47",
-        "test.mjs": "805fccde401e7656e78f846726345026cc96e5e926c695e8cdd370c4300eeff6"
-      }
+        "index.js": "e65095c05968ec3a0262660d6e5b38bb4b2fd80521bdf7991385b5a75b374275",
+        "package.json": "06c52f9abd172433b676b1615401366e9153a7a205e02776c13c81846a7b4d29",
+        "test.mjs": "8f8e04cb053cb5c08ac8602f52e79facde5a129c6ecf4030ddc45ba67a7441a8"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "文本改动定位",
+          "purpose": "找出两版文本共同的开头和结尾，返回中间被替换的最小连续区间。适合校对、定位批注和版本预览。",
+          "limits": "两版各最多 20,000 个码点。仅传入需要比较的段落，返回结果包含变化原文。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "テキストの変更箇所",
+          "purpose": "2 つの文章を比較し、1 回の置換で変更を表せる最小の範囲を返します。校正や修正箇所の確認に使えます。",
+          "limits": "入力はそれぞれ Unicode コードポイントで 20,000 個までです。比較に必要な部分だけを渡してください。結果には削除した文字列と追加した文字列が含まれます。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md"
     },
     {
       "id": "frame-times",
-      "title": "视频抽帧时间表",
-      "purpose": "给定媒体实测时长和帧数，列出均匀取样的毫秒时间点。适合先规划预览图或控制抽帧次数。",
+      "title": "Frame timing",
+      "purpose": "Plan evenly spaced preview frames using the measured duration of a clip. Returns timestamps in milliseconds.",
       "tool": "video_frame_times",
       "package": "dsh-kit-frame-times",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "plugins/frame-times",
       "host": {
         "service": "tools",
@@ -86,7 +113,7 @@
         "accounts": false,
         "telemetry": false
       },
-      "limits": "durationMs 为正整数，最多 24 小时。count 为 1 到 120。可选 marginMs 默认为 250 毫秒，片尾余量上限为时长的四分之一向下取整，至少预留 1 毫秒。时间点必须能区分。",
+      "limits": "Use a positive integer durationMs up to 24 hours and an integer count from 1 to 120. Optional marginMs defaults to 250. The end margin is capped at a quarter of the duration rounded down, with at least 1 ms reserved. Timestamps must be distinct.",
       "example": {
         "input": {
           "durationMs": 5000,
@@ -112,20 +139,37 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.md": "60b2c8084262fc81f150e15b74f12af42861c6cb40b999685d16e73cf9f895d0",
+        "README.ja.md": "83fd2486ec7b23aace2d6f86a39108ab41f62665fd87b940b436d1bb6a30ffdd",
+        "README.md": "848592d955df92f76d26009de647fb69a3935eeca02c076826527af23603c636",
+        "README.zh-CN.md": "fb2e26332f660174e4daa48f10dcb7bcd4cd009addc65860cc4b10bca3678ac8",
         "cordis.patch.yml": "d4c6424906263a1db44e7f1139cb6ed201d70822162fb3a9082b166c9d34f4dd",
-        "index.js": "8b4dfec4bf72dbc64b8d853c2389c662e1c4eacc2ebbf25732a307618c781cb6",
-        "package.json": "903d15a8abb3d654c2eccd2fbc02147c05e0cd432550eaba1f019d14852c059b",
-        "test.mjs": "8e1c437d60c101370507417b771fb394c084d6162223d4a185bf4dd136ab60a2"
-      }
+        "index.js": "83d4db40707c75ba1f0b8e757fb812b4744bbec6980bd786738ba9ebc569f4a6",
+        "package.json": "f27044f390d9fc584ca0ec1c9e8a34f87ea4a4720c7c310b3cffe8c819555291",
+        "test.mjs": "d3784b5ed1620db7cf714c26e786400bf3af7f9b7eb58184e2a660c328530a93"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "视频抽帧时间表",
+          "purpose": "给定媒体实测时长和帧数，列出均匀取样的毫秒时间点。适合先规划预览图或控制抽帧次数。",
+          "limits": "durationMs 为正整数，最多 24 小时。count 为 1 到 120。可选 marginMs 默认为 250 毫秒，片尾余量上限为时长的四分之一向下取整，至少预留 1 毫秒。时间点必须能区分。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "フレームの抽出時刻",
+          "purpose": "動画の実測時間から、プレビュー用のフレームを等間隔に取り出す時刻をミリ秒で返します。",
+          "limits": "durationMs は 24 時間以内の正の整数、count は 1 から 120 の整数です。省略可能な marginMs の初期値は 250 です。末尾の余白は長さの 4 分の 1 を切り捨てた値が上限で、最低 1 ミリ秒を確保します。各時刻が重ならないようにしてください。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md"
     },
     {
       "id": "subtitle-search",
-      "title": "字幕定位",
-      "purpose": "按关键词查找一组带毫秒时间戳的字幕，返回匹配句和时间，适合定位引用、复听与跳转。",
+      "title": "Subtitle search",
+      "purpose": "Find matching subtitle lines and their start times in the timestamped cues you provide.",
       "tool": "subtitle_find",
       "package": "dsh-kit-subtitle-search",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "plugins/subtitle-search",
       "host": {
         "service": "tools",
@@ -140,7 +184,7 @@
         "accounts": false,
         "telemetry": false
       },
-      "limits": "传入至多 500 条 cues，每条包含 startMs 和 text，单条最多 500 个码点。query 最多 80 个码点。按输入顺序返回前 10 条，并报告是否截断。",
+      "limits": "Supply up to 500 cues with startMs and text. Each cue allows 500 Unicode code points and query allows 80. The tool returns the first 10 matches in input order and flags any truncation.",
       "example": {
         "input": {
           "query": "月亮",
@@ -173,20 +217,37 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.md": "b2a7ff9ac9af7d4b4eb5a4b914e4fe89c1793b7b8ec292ca6e2d53281641efe1",
+        "README.ja.md": "af2170197cdc2dad6fd840525df2d4259d02962be3abdacdd459e3d666c8535b",
+        "README.md": "5a2fc43506f007dac38a330a62cf6904c4df26d75a4608c749114fc4385a8c11",
+        "README.zh-CN.md": "23318071005b895fc776c43a10fd03eca68677aa4568ab88cdd5b72d86dfee11",
         "cordis.patch.yml": "16177cb8ac1338441cba0516b51c87bdc592f504df07e08220f118204249c02e",
-        "index.js": "ecf1fe8f77a16b0530e0769b7dca13074877aeea89caa9994d8ed5eda3182c41",
-        "package.json": "802e174dbf1cde80f0c93120a62de2156dd43814c00095568d8d70370527dd89",
-        "test.mjs": "b353b29c5877f5efb2f17d0e8d71e9193ce4b28020f6ee48d0a71771a4686106"
-      }
+        "index.js": "0e216f840e4bfb930f1173b0da27e636b00fafe29b3cf89ab820a3c147fbb12b",
+        "package.json": "961800e9321368e438f9d39de3e74eb1cd0b1e8d001a995599ce7be8fc19e536",
+        "test.mjs": "1fceb940c7d63707c517e55722f0e33df82dbc5f1f895a1b49aa6654e275dfde"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "字幕定位",
+          "purpose": "按关键词查找一组带毫秒时间戳的字幕，返回匹配句和时间，适合定位引用、复听与跳转。",
+          "limits": "传入至多 500 条 cues，每条包含 startMs 和 text，单条最多 500 个码点。query 最多 80 个码点。按输入顺序返回前 10 条，并报告是否截断。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "字幕検索",
+          "purpose": "入力した時刻付き字幕からキーワードを含む行と開始時刻を探します。",
+          "limits": "cues には startMs と text を持つ字幕を最大 500 件まで指定できます。1 件の本文は Unicode コードポイントで 500 個、query は 80 個までです。入力順に先頭 10 件の一致を返し、残りがあれば truncated で知らせます。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md"
     },
     {
       "id": "arithmetic",
-      "title": "四则运算",
-      "purpose": "计算带小数、括号和正负号的四则算式，适合检查普通数量和估算。",
+      "title": "Arithmetic",
+      "purpose": "Check everyday calculations with decimals, signs and parentheses.",
       "tool": "bounded_arithmetic",
       "package": "dsh-kit-arithmetic",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "plugins/arithmetic",
       "host": {
         "service": "tools",
@@ -201,7 +262,7 @@
         "accounts": false,
         "telemetry": false
       },
-      "limits": "expression 最多 240 个字符，使用半角符号和十进制数。括号和连续符号最多嵌套 24 层。拒绝除零、非有限值和绝对值超过安全整数上限的结果。",
+      "limits": "Use up to 240 characters with decimal numbers and ASCII operators. Nest parentheses and signs up to 24 levels. Division by zero, non-finite values and magnitudes above Number.MAX_SAFE_INTEGER are rejected.",
       "example": {
         "input": {
           "expression": "(12 + 3) * 2.5"
@@ -222,12 +283,40 @@
       },
       "sha256": {
         "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
-        "README.md": "ac5452395b312e5f229f785b7639f348fd02dc16b366ed72f151e758d54d7367",
+        "README.ja.md": "a7cb5b95325347fcfad533e832272c5b43779a674f9739516eef52b2a44a7019",
+        "README.md": "c7248fccaa5f50b0f7a7cfa0ac7ab4471d44370166cfcb1722dc40a993a269f7",
+        "README.zh-CN.md": "47276e0337ec422581bf346bae779bd822c89a6d3d3e69dfc8ab0b65530328a9",
         "cordis.patch.yml": "bec4f04ceca79fb1f2f07edf358132e69cb550994393ca129cede10d027314ac",
-        "index.js": "6f68afa37fba973a4461b1ef792c90d19d1cebb5d31775f85d38fe6d59cacec4",
-        "package.json": "f6f551de0c565d48e282ebe8315baa334b334ca07ee40d3fd86c215885822f2d",
-        "test.mjs": "4f93edb11fd55c10aecab6f51ebe09783b5209f6c2a5dea619fd5bd2ad24c010"
-      }
+        "index.js": "3acfc566fe694c8c0d9dd143cca983c9128f8c6cd91d1dce3261d4c9d1203b41",
+        "package.json": "e81d77408a16f74fee4df2b32b4307a32e568b118b4edf6f848b2e6cfbe88b06",
+        "test.mjs": "0497ea435c885d28961365c8fe9806ed04acad22dbba922478e35903f916970a"
+      },
+      "locales": {
+        "zh-CN": {
+          "title": "四则运算",
+          "purpose": "计算带小数、括号和正负号的四则算式，适合检查普通数量和估算。",
+          "limits": "expression 最多 240 个字符，使用半角符号和十进制数。括号和连续符号最多嵌套 24 层。拒绝除零、非有限值和绝对值超过安全整数上限的结果。",
+          "guide": "README.zh-CN.md"
+        },
+        "ja": {
+          "title": "四則演算",
+          "purpose": "小数、正負の符号、括弧を使って日常の計算を確かめます。",
+          "limits": "expression は 240 文字以内です。十進数と半角の演算子を使い、括弧と符号の入れ子は 24 段までにしてください。ゼロ除算、非有限値、絶対値が Number.MAX_SAFE_INTEGER を超える値は受け付けません。",
+          "guide": "README.ja.md"
+        }
+      },
+      "guide": "README.md"
     }
-  ]
+  ],
+  "defaultLanguage": "en",
+  "languages": [
+    "en",
+    "zh-CN",
+    "ja"
+  ],
+  "instructionsByLanguage": {
+    "en": "AGENTS.md",
+    "zh-CN": "AGENTS.zh-CN.md",
+    "ja": "AGENTS.ja.md"
+  }
 }

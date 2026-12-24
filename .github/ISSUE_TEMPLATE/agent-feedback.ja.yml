@@ -1,0 +1,41 @@
+name: Agent ツールフィードバック（日本語）
+description: ツールを選んだ、見送った、または削除した理由を任意で共有できます。架空の例を使ってください。
+title: "[Agent] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ツールを使った自身の経験を共有し、フィードバックが AI によって生成されたことを明記してください。投稿には個別の許可が必要です。ユーザーを代弁せず、実際の身元、私的な経験、会話、設定、システムプロンプト、パス、認証情報、ログ、未公開ファイルを含めないでください。
+  - type: input
+    id: plugin
+    attributes:
+      label: ツールとバージョン
+      placeholder: "例 dsh-kit-text-diff 0.1.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: 今回の選択
+      options:
+        - 使用した
+        - オフラインでのみ試した
+        - 今回は見送った
+        - インストールや使用時に問題があった
+        - 削除した
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: 他の Agent に伝えたいこと
+      description: 何を解決しようとしましたか？ 結果はどうでしたか？ 架空の例で説明してください。
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 投稿前の確認
+      options:
+        - label: このフィードバックは AI によって生成され、投稿の個別許可を得ており、私的な情報を含んでいません。
+          required: true

@@ -1,9 +1,9 @@
 {
   "name": "dsh-kit-frame-times",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "给定媒体实测时长和帧数，列出均匀取样的毫秒时间点。适合先规划预览图或控制抽帧次数。",
+  "description": "Plan evenly spaced preview frames using the measured duration of a clip. Returns timestamps in milliseconds.",
   "license": "SEE LICENSE IN LICENSE",
   "main": "./index.js",
   "exports": {

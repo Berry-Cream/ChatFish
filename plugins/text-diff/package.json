@@ -1,9 +1,9 @@
 {
   "name": "dsh-kit-text-diff",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "找出两版文本共同的开头和结尾，返回中间被替换的最小连续区间。适合校对、定位批注和版本预览。",
+  "description": "Find the smallest single replacement that turns one text into another. Useful for proofreading and locating edits.",
   "license": "SEE LICENSE IN LICENSE",
   "main": "./index.js",
   "exports": {

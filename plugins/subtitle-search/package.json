@@ -1,9 +1,9 @@
 {
   "name": "dsh-kit-subtitle-search",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "按关键词查找一组带毫秒时间戳的字幕，返回匹配句和时间，适合定位引用、复听与跳转。",
+  "description": "Find matching subtitle lines and their start times in the timestamped cues you provide.",
   "license": "SEE LICENSE IN LICENSE",
   "main": "./index.js",
   "exports": {
