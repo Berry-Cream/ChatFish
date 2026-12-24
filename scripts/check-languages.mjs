@@ -19,7 +19,8 @@ const dirs = files('plugins').filter(e => e.isDirectory()).map(e => e.name);
 assert.equal(catalog.defaultLanguage, 'en');
 assert.deepEqual(catalog.languages, languages);
 assert.deepEqual(dirs.sort(), catalog.plugins.map(p => p.id).sort());
-const docs = ['README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
+const guides = ['decisions/README', 'decisions/routes', 'decisions/second-role'];
+const docs = [...guides, 'README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
   ...catalog.skills.map(s => s.path + '/SKILL'),
   ...catalog.plugins.map(p => p.path + '/README')];
 
@@ -56,6 +57,23 @@ for (const lang of languages) {
     ['plugin', 'decision', 'feedback', 'consent'], 'Feedback fields in ' + form);
   assert.equal((yaml.match(/required: true/g) || []).length, 4);
   assert(read(page('README', lang)).includes('(' + guide + ')'));
+}
+
+for (const guide of guides) {
+  const sample = lang => {
+    const body = read(page(guide, lang));
+    const examples = [...body.matchAll(/~~~json\n([\s\S]*?)\n~~~/g)].map(m => JSON.parse(m[1]));
+    const actions = [...body.matchAll(/`((?:qq_|web_|snowluma_)\w+)`/g)].map(m => m[1]);
+    const sources = [...body.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1]).filter(url => url.startsWith('https://'));
+    return { examples, actions, sources };
+  };
+  const first = sample('en');
+  for (const lang of languages.slice(1)) assert.deepEqual(sample(lang), first, guide + ' ' + lang);
+  if (guide.endsWith('/routes')) {
+    assert.equal(first.actions.length, 57);
+    assert.equal(new Set(first.actions).size, first.actions.length);
+  }
+  if (guide.endsWith('/second-role')) assert.equal(first.examples.length, 2);
 }
 
 const installed = files('skills').filter(f => f.isDirectory()).map(f => f.name);

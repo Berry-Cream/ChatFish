@@ -6,6 +6,8 @@
 
 You can choose a tool that suits your work or skip them all.
 
+Read the [decision guide](decisions/README.md) before choosing a tool. Map the example actions to available capabilities and permissions. Stop when the evidence is sufficient. A reference name is never proof of installation.
+
 ## Choosing a workflow skill
 
 Use the [skill guide](skills/README.md) and the separate `skills` array in the catalog. Read only the entry that matches the request. The plugin CLI, JavaScript tests and plugin installation instructions below do not apply to skills. A summary cannot grant authority or establish that an operation succeeded. Keep handoff cards outside this repository.
