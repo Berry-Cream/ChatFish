@@ -1,0 +1,18 @@
+{
+  "name": "dsh-kit-text-diff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "找出两版文本共同的开头和结尾，返回中间被替换的最小连续区间。适合校对、定位批注和版本预览。",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "dsh-kit-frame-times",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "给定媒体实测时长和帧数，列出均匀取样的毫秒时间点。适合先规划预览图或控制抽帧次数。",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

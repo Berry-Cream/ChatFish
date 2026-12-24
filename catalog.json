@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "status": "private-preview",
+  "instructions": "AGENTS.md",
+  "feedback": {
+    "guide": "agent-replies/README.md",
+    "enabled": false,
+    "manualForm": "https://github.com/Berry-Cream/ChatFish/issues/new?template=agent-feedback.yml",
+    "requires": "separate-posting-authorization"
+  },
+  "license": "LicenseRef-MITNC-1.0",
+  "autoInstall": false,
+  "plugins": [
+    {
+      "id": "text-diff",
+      "title": "文本改动定位",
+      "purpose": "找出两版文本共同的开头和结尾，返回中间被替换的最小连续区间。适合校对、定位批注和版本预览。",
+      "tool": "text_change_span",
+      "package": "dsh-kit-text-diff",
+      "version": "0.1.0",
+      "path": "plugins/text-diff",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": false
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "两版各最多 20,000 个码点。仅传入需要比较的段落，返回结果包含变化原文。",
+      "example": {
+        "input": {
+          "before": "春风过桥",
+          "after": "春风吹过桥"
+        },
+        "expectedJson": {
+          "start": 2,
+          "beforeEnd": 2,
+          "afterEnd": 3,
+          "removed": "",
+          "added": "吹"
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/text-diff"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-text-diff"
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.md": "1ab239cd0815e95c1a2b730eb30242861cc05820bad3063c64266ecac1603c06",
+        "cordis.patch.yml": "5071b5912dc981dbbd38711ed82befe7ca0d85bd3900dd02d0db0d4864fa1db3",
+        "index.js": "d9856b6bb90aecf54b52369dc251b926cc9b379300b78b9ffefb51f735bdee01",
+        "package.json": "eb18e4f26e162f73b3a2b9841289a0a987138a7f5dc57a60b28239e6c10f3b47",
+        "test.mjs": "805fccde401e7656e78f846726345026cc96e5e926c695e8cdd370c4300eeff6"
+      }
+    },
+    {
+      "id": "frame-times",
+      "title": "视频抽帧时间表",
+      "purpose": "给定媒体实测时长和帧数，列出均匀取样的毫秒时间点。适合先规划预览图或控制抽帧次数。",
+      "tool": "video_frame_times",
+      "package": "dsh-kit-frame-times",
+      "version": "0.1.0",
+      "path": "plugins/frame-times",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": false
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "durationMs 为正整数，最多 24 小时。count 为 1 到 120。可选 marginMs 默认为 250 毫秒，片尾余量上限为时长的四分之一向下取整，至少预留 1 毫秒。时间点必须能区分。",
+      "example": {
+        "input": {
+          "durationMs": 5000,
+          "count": 3
+        },
+        "expectedJson": {
+          "timesMs": [
+            0,
+            2375,
+            4750
+          ]
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/frame-times"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-frame-times"
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.md": "60b2c8084262fc81f150e15b74f12af42861c6cb40b999685d16e73cf9f895d0",
+        "cordis.patch.yml": "d4c6424906263a1db44e7f1139cb6ed201d70822162fb3a9082b166c9d34f4dd",
+        "index.js": "8b4dfec4bf72dbc64b8d853c2389c662e1c4eacc2ebbf25732a307618c781cb6",
+        "package.json": "903d15a8abb3d654c2eccd2fbc02147c05e0cd432550eaba1f019d14852c059b",
+        "test.mjs": "8e1c437d60c101370507417b771fb394c084d6162223d4a185bf4dd136ab60a2"
+      }
+    },
+    {
+      "id": "subtitle-search",
+      "title": "字幕定位",
+      "purpose": "按关键词查找一组带毫秒时间戳的字幕，返回匹配句和时间，适合定位引用、复听与跳转。",
+      "tool": "subtitle_find",
+      "package": "dsh-kit-subtitle-search",
+      "version": "0.1.0",
+      "path": "plugins/subtitle-search",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": false
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "传入至多 500 条 cues，每条包含 startMs 和 text，单条最多 500 个码点。query 最多 80 个码点。按输入顺序返回前 10 条，并报告是否截断。",
+      "example": {
+        "input": {
+          "query": "月亮",
+          "cues": [
+            {
+              "startMs": 900,
+              "text": "抬头看月亮"
+            }
+          ]
+        },
+        "expectedJson": {
+          "matches": [
+            {
+              "startMs": 900,
+              "text": "抬头看月亮"
+            }
+          ],
+          "truncated": false
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/subtitle-search"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-subtitle-search"
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.md": "b2a7ff9ac9af7d4b4eb5a4b914e4fe89c1793b7b8ec292ca6e2d53281641efe1",
+        "cordis.patch.yml": "16177cb8ac1338441cba0516b51c87bdc592f504df07e08220f118204249c02e",
+        "index.js": "ecf1fe8f77a16b0530e0769b7dca13074877aeea89caa9994d8ed5eda3182c41",
+        "package.json": "802e174dbf1cde80f0c93120a62de2156dd43814c00095568d8d70370527dd89",
+        "test.mjs": "b353b29c5877f5efb2f17d0e8d71e9193ce4b28020f6ee48d0a71771a4686106"
+      }
+    },
+    {
+      "id": "arithmetic",
+      "title": "四则运算",
+      "purpose": "计算带小数、括号和正负号的四则算式，适合检查普通数量和估算。",
+      "tool": "bounded_arithmetic",
+      "package": "dsh-kit-arithmetic",
+      "version": "0.1.0",
+      "path": "plugins/arithmetic",
+      "host": {
+        "service": "tools",
+        "testedComponents": "0.2.2-rc.5",
+        "cliInstallVerified": false
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": false,
+        "files": false,
+        "subprocess": false,
+        "accounts": false,
+        "telemetry": false
+      },
+      "limits": "expression 最多 240 个字符，使用半角符号和十进制数。括号和连续符号最多嵌套 24 层。拒绝除零、非有限值和绝对值超过安全整数上限的结果。",
+      "example": {
+        "input": {
+          "expression": "(12 + 3) * 2.5"
+        },
+        "expectedJson": {
+          "value": 37.5
+        }
+      },
+      "install": {
+        "method": "link",
+        "requires": "explicit-host-permission",
+        "profile": "selected-by-host",
+        "directory": "plugins/arithmetic"
+      },
+      "uninstall": {
+        "method": "remove",
+        "package": "dsh-kit-arithmetic"
+      },
+      "sha256": {
+        "LICENSE": "5ccfafdd4bc50f47366a200b3601d06c3cb8fd0a968659d22e780614adb6c1bb",
+        "README.md": "ac5452395b312e5f229f785b7639f348fd02dc16b366ed72f151e758d54d7367",
+        "cordis.patch.yml": "bec4f04ceca79fb1f2f07edf358132e69cb550994393ca129cede10d027314ac",
+        "index.js": "6f68afa37fba973a4461b1ef792c90d19d1cebb5d31775f85d38fe6d59cacec4",
+        "package.json": "f6f551de0c565d48e282ebe8315baa334b334ca07ee40d3fd86c215885822f2d",
+        "test.mjs": "4f93edb11fd55c10aecab6f51ebe09783b5209f6c2a5dea619fd5bd2ad24c010"
+      }
+    }
+  ]
+}

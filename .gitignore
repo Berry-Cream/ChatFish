@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DSH tool development and local-only material
+node_modules/
+.pnpm-store/
+.dsh/
+.env.*
+!.env.example
+*.local
+*.log
+*.sqlite*
+*.pem
+*.key
+credentials/
+sessions/
+state/
+backups/
+.DS_Store
+Thumbs.db
