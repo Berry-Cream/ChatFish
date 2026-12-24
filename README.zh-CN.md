@@ -6,6 +6,8 @@
 
 [AI 如何判断何时调用工具](decisions/README.zh-CN.md)讲解群聊话题、静默阅读、记忆和共用笔记本。也可以直接看[如何接入第二角色](decisions/second-role.zh-CN.md)，或[按场景选工具](decisions/routes.zh-CN.md)。指南记录扩展机制，可安装的包以目录为准。
 
+[从开发经历看怎样设计对话智能体](decisions/lessons.zh-CN.md) 收录 18 个案例，涉及任务卡住、偏好误判和回执不明等问题。
+
 ## 换一个对话继续做
 
 [从 15 个工作流技能中选择](skills/README.zh-CN.md)。普通交接可以先在[旧对话整理摘要](skills/chatfish-session-summary/SKILL.zh-CN.md)，再在[新对话核验接手](skills/chatfish-session-resume/SKILL.zh-CN.md)。两份都可以独立使用，无需 Git、账号绑定或会话管理工具。

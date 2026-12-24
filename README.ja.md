@@ -6,6 +6,8 @@
 
 [AI がツールを使うタイミング](decisions/README.ja.md)ではグループの話題、静かな読書、記憶、共有ノートを扱います。[第二の AI を加える方法](decisions/second-role.ja.md)や[場面別のツール選択](decisions/routes.ja.md)も参照できます。ガイドは拡張の仕組みを説明します。インストール可能なパッケージはカタログで確認できます。
 
+[対話エージェントの開発から学んだこと](decisions/lessons.ja.md) では、処理の停滞、好みの誤認、配信結果の不明など 18 の事例を扱います。
+
 ## 別の会話で作業を続ける
 
 [15 個の作業スキルから選べます](skills/README.ja.md)。通常の引き継ぎでは、[前の会話で要約を作成](skills/chatfish-session-summary/SKILL.ja.md)し、[新しい会話で確認して再開](skills/chatfish-session-resume/SKILL.ja.md)します。どちらも単独で利用でき、Git、アカウント連携、会話管理ツールは不要です。

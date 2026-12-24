@@ -19,7 +19,7 @@ const dirs = files('plugins').filter(e => e.isDirectory()).map(e => e.name);
 assert.equal(catalog.defaultLanguage, 'en');
 assert.deepEqual(catalog.languages, languages);
 assert.deepEqual(dirs.sort(), catalog.plugins.map(p => p.id).sort());
-const guides = ['decisions/README', 'decisions/routes', 'decisions/second-role'];
+const guides = ['decisions/README', 'decisions/routes', 'decisions/second-role', 'decisions/lessons'];
 const docs = [...guides, 'README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
   ...catalog.skills.map(s => s.path + '/SKILL'),
   ...catalog.plugins.map(p => p.path + '/README')];
@@ -65,10 +65,21 @@ for (const guide of guides) {
     const examples = [...body.matchAll(/~~~json\n([\s\S]*?)\n~~~/g)].map(m => JSON.parse(m[1]));
     const actions = [...body.matchAll(/`((?:qq_|web_|snowluma_)\w+)`/g)].map(m => m[1]);
     const sources = [...body.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1]).filter(url => url.startsWith('https://'));
-    return { examples, actions, sources };
+    const lessons = [...body.matchAll(/^### (L\d+) · .+\n\n.+\n\n\*\*.+?\*\*　.+$/gm)].map(m => m[1]);
+    return { examples, actions, sources, lessons };
   };
   const first = sample('en');
   for (const lang of languages.slice(1)) assert.deepEqual(sample(lang), first, guide + ' ' + lang);
+  if (guide.endsWith('/lessons')) {
+    assert.ok(first.lessons.length >= 18);
+    assert.equal(new Set(first.lessons).size, first.lessons.length);
+    for (const lang of languages) {
+      for (const stem of ['README', 'AGENTS', 'decisions/README']) {
+        const link = path.relative(path.dirname(stem), page(guide, lang));
+        assert.ok(read(page(stem, lang)).includes('](' + link + ')'), page(stem, lang));
+      }
+    }
+  }
   if (guide.endsWith('/routes')) {
     assert.equal(first.actions.length, 57);
     assert.equal(new Set(first.actions).size, first.actions.length);

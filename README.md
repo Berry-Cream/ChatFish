@@ -6,6 +6,8 @@
 
 [How an agent decides to act](decisions/README.md) covers group threads, quiet reading, memory and a shared notebook. [Add a second AI](decisions/second-role.md) or [look up a tool by situation](decisions/routes.md). These guides explain our extensions. The catalog lists the packages you can install.
 
+[Lessons from building a conversational agent](decisions/lessons.md) covers 18 problems, including stalled work, mistaken assumptions and uncertain receipts.
+
 ## Continue in another conversation
 
 [Choose from 15 workflow skills](skills/README.md). For an ordinary handoff, start with [a summary in the old chat](skills/chatfish-session-summary/SKILL.md) and [verification in the new chat](skills/chatfish-session-resume/SKILL.md). You can use either guide on its own. No Git repository, account link or session manager is required.
