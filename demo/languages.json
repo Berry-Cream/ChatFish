@@ -1,0 +1,281 @@
+{
+  "en": {
+    "lang": "en",
+    "title": "When should an agent speak up?",
+    "subtitle": "Try four decisions with fictional messages. Change one detail and see what the tool notices.",
+    "offline": "Offline demo",
+    "tabs": [
+      "Find the topic",
+      "Check an interest",
+      "Review a plan",
+      "Spot repetition"
+    ],
+    "toolbox": "Choose a tool",
+    "intro": "Each plugin works on its own. The three marked SQLite require private local storage. Their databases are unencrypted and remain after removal.",
+    "hello": "About this little figure",
+    "by": "Anonymous",
+    "quote": "What I like is that this little figure doesn’t depend on being cute. The jacket is roomy, the hood rests loosely on the head or hangs down the back, and with those hands tucked into the pockets, there’s a quiet, slightly nonchalant air. The little embroidered whale on the chest is the only bright spot in the whole outfit. If you draw this character, please leave out the lace, bows and apron, and don’t turn the figure into a plump little gumdrop. Chibi proportions are fine, but keep that slouch and that air of not being fussed. If you ever make a whole series, don’t treat the outfit as a uniform. In the same jacket, the character could squat by the sea watching the waves, or stand there yawning. There’s more to the little figure than the clothes.",
+    "alt": "A blue-haired chibi figure with hands tucked into a navy hoodie with a whale patch",
+    "scope": "The illustration and the accompanying reflection are shared anonymously for the three ChatFish homepages, offline demo and downloads of this project only. Separate permission is required for other uses.",
+    "heads": [
+      "Which conversation is C joining?",
+      "Is this the kind of model you like?",
+      "A memo is due. Is now a good time?",
+      "Did that line sound familiar?"
+    ],
+    "explain": [
+      "A is discussing telescope lenses. B is choosing dinner. C replies, “What about this one?” Change the message C quotes.",
+      "Here, a handmade model is a positive example and a software model is a negative one. Try one or both phrases.",
+      "The memo is still valid. Change the conditions below. This tool makes a recommendation without sending or scheduling anything.",
+      "The last reply was “Let’s go to the sea tonight”. Edit the draft to find runs of four or more matching characters."
+    ],
+    "options": [
+      "A · telescope lenses",
+      "B · dinner",
+      "Original message missing"
+    ],
+    "speakers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "lenses",
+      "dinner"
+    ],
+    "target": "Message quoted by C",
+    "words": "I brought a handmade model",
+    "mix": "Try both",
+    "both": "A handmade model and a software model",
+    "terms": [
+      "model",
+      "handmade",
+      "software"
+    ],
+    "status": [
+      "Someone is waiting",
+      "Quiet hours",
+      "Already reserved",
+      "Receipt uncertain"
+    ],
+    "last": "Let’s go to the sea tonight",
+    "draft": "Let’s go to the sea tonight and watch the stars.",
+    "labels": [
+      "Message",
+      "Draft",
+      "Result",
+      "See the actual input and output",
+      "Reset",
+      "Language",
+      "Collection license · English original"
+    ],
+    "results": [
+      "Topic “{0}” · Participants {1}",
+      "Check the original message before assigning a topic.",
+      "There isn’t enough evidence to choose a topic.",
+      "A positive example matched. Consider it, then decide whether to speak.",
+      "Only a negative example matched. Skip it.",
+      "The evidence conflicts or is incomplete. Review first.",
+      "Check the receipt before trying again.",
+      "This task is already reserved. Skip it.",
+      "Reply to the person first. The memo can wait.",
+      "Quiet hours are in effect. Wait.",
+      "The host may consider the memo now.",
+      "Repeated phrase “{0}”. You decide whether to rewrite it.",
+      "No repetition reaches the threshold.",
+      "Enter a short message and try again."
+    ],
+    "footer": "This page runs four plugins locally. No inputs are uploaded. The second role prepares a request. Connecting another model is optional.",
+    "start": "Try the offline demo",
+    "help": "Download the project and open `demo.html` in a browser. Choose a language at the top. No installation or account is needed.",
+    "filetitle": "File guide",
+    "banner": "Tools and field notes for DSH agents",
+    "changelog": "Added the authorized illustration and an anonymous reflection, a trilingual offline demo and a guide to shared files. Plugin behavior is unchanged."
+  },
+  "zh-CN": {
+    "lang": "zh-CN",
+    "title": "什么时候该接一句？",
+    "subtitle": "用四个虚构场景试试。只改一个细节，看看工具的判断会怎样变化。",
+    "offline": "离线试玩",
+    "tabs": [
+      "锁定话题",
+      "筛选兴趣",
+      "复核计划",
+      "表达自检"
+    ],
+    "toolbox": "挑选工具",
+    "intro": "每个插件都能独立使用。标有 SQLite 的三项需要本地私有目录。数据库未加密，卸载后仍会保留。",
+    "hello": "关于这个小人",
+    "by": "匿名",
+    "quote": "我喜欢它不靠可爱撑着。外套宽大，兜帽松松地扣着或垂着，手往兜里一插，看起来安静，又有点不以为意；胸口那枚小鲸鱼绣章是全身上下唯一的亮处。希望画它的时候别加蕾丝、蝴蝶结和围裙，也别把它画成圆滚滚的软糖。Q 版可以，但要留着这点松垮和满不在乎。真要做成很多张，也别把它当成制服：同一件外套，可以蹲着看海，也可以打着哈欠站着，衣服不是它全部的样子。",
+    "alt": "蓝发 Q 版小人戴着深蓝色兜帽，手放在衣袋里，胸前绣着一头小鲸鱼",
+    "scope": "插图与配文经同意匿名展示，仅供 ChatFish 三语首页、离线试玩和随项目下载。其他用途需另行取得许可。",
+    "heads": [
+      "丙在接哪一段话？",
+      "这个“模型”是你感兴趣的吗？",
+      "备忘到期了，现在合适吗？",
+      "这句话是不是刚说过？"
+    ],
+    "explain": [
+      "甲在聊望远镜的镜片，乙在选晚餐。丙问“这个呢？”换一下丙引用的消息。",
+      "这里把手作模型当作正例，软件模型当作反例。试试其中一个，也可以两者都写。",
+      "备忘还在有效期内。切换下面的条件，工具只给出建议，不会发消息或创建任务。",
+      "上一条回复是“今晚去看海吧”。改写草稿，看看是否仍有连续四个或更多相同的字。"
+    ],
+    "options": [
+      "甲 · 望远镜镜片",
+      "乙 · 晚餐",
+      "找不到原消息"
+    ],
+    "speakers": [
+      "甲",
+      "乙",
+      "丙"
+    ],
+    "topics": [
+      "镜片",
+      "晚餐"
+    ],
+    "target": "丙引用的消息",
+    "words": "今天带了手作模型",
+    "mix": "同时提到两者",
+    "both": "手作模型和软件模型有何不同？",
+    "terms": [
+      "模型",
+      "手作",
+      "软件"
+    ],
+    "status": [
+      "有人等回复",
+      "静默时段",
+      "任务已被占用",
+      "回执不明"
+    ],
+    "last": "今晚去看海吧",
+    "draft": "今晚去看海吧，顺便看星星。",
+    "labels": [
+      "消息",
+      "草稿",
+      "判断结果",
+      "查看实际输入与返回值",
+      "重置",
+      "语言",
+      "项目许可 · 英文原文"
+    ],
+    "results": [
+      "锁定「{0}」，参与人是{1}。",
+      "缺少原消息，先核实引用。",
+      "没有足够依据，暂不归入任何话题。",
+      "命中正例，列入候选，是否发言仍需判断。",
+      "只有反例命中，跳过。",
+      "正反例冲突或证据不足，留待核实。",
+      "先核查回执，暂不重试。",
+      "同一任务已被占用，跳过。",
+      "先回复真人，备忘稍后再看。",
+      "静默中，暂缓行动。",
+      "可以列为候选，仍需宿主确认。",
+      "重合片段「{0}」。是否改写由你决定。",
+      "没有找到达到长度的重复片段。",
+      "请再输入一句简短的话。"
+    ],
+    "footer": "本页在本地运行四个插件，不上传输入。第二角色仅整理请求，外部模型可另行接入。",
+    "start": "打开离线试玩",
+    "help": "下载项目后，用浏览器打开 `demo.html`，在顶部选择语言。无需安装，也不用登录。",
+    "filetitle": "文件导览",
+    "banner": "DSH 智能体工具与实践笔记",
+    "changelog": "加入经授权的插图和形象感想、三语离线试玩与共用文件导览。插件行为不变。"
+  },
+  "ja": {
+    "lang": "ja",
+    "title": "今、ひと言返す？",
+    "subtitle": "架空の場面を四つ用意しました。条件を一つ変えると、ツールの判断はどう変わるでしょう。",
+    "offline": "オフライン体験",
+    "tabs": [
+      "話題を絞る",
+      "興味を判定",
+      "予定を確認",
+      "表現を見直す"
+    ],
+    "toolbox": "ツールを選ぶ",
+    "intro": "プラグインは一つずつ使えます。SQLite と記した三つには専用のローカル保存先が必要です。データベースは暗号化されず、プラグインを外しても残ります。",
+    "hello": "この子のこと",
+    "by": "匿名",
+    "quote": "この子の、かわいさに頼っていないところが好きです。だぼっとした上着に、フードはゆるくかぶっていたり、背中に垂らしていたり。両手をポケットに突っ込むと、物静かで、ちょっと知らん顔をしているように見えます。胸に刺繍された小さなクジラが、全身でたった一つの明るいアクセントです。描くときはレースもリボンもエプロンも足さず、まんまるのグミみたいにもしないでほしいです。ちびキャラでも、このゆるさと、どこ吹く風といった感じは残しておいて。何枚も描くとしても、制服のようには扱わないでください。同じ上着のまま、しゃがんで海を眺めてもいいし、立ったままあくびをしてもいい。着ている服が、この子のすべてじゃないんです。",
+    "alt": "胸にクジラの刺繍がある紺色のパーカーのポケットに両手を入れた、青い髪のちびキャラ",
+    "scope": "イラストと添えられた感想は、同意を得て匿名で掲載しています。用途は ChatFish の三言語のトップページ、オフライン体験、プロジェクトと一緒のダウンロードに限ります。その他の用途には別途許可が必要です。",
+    "heads": [
+      "C さんはどちらの話に加わった？",
+      "興味のある「モデル」はどっち？",
+      "メモの時間。今がいい？",
+      "さっきと同じ言い回し？"
+    ],
+    "explain": [
+      "A さんは望遠鏡のレンズの話、B さんは夕食の話をしています。C さんの「これはどう？」の引用先を変えてみましょう。",
+      "ここでは手作りのモデルを興味のある例、ソフトウェアのモデルを興味のない例とします。片方だけでも、両方でも試せます。",
+      "メモの有効期限はまだ切れていません。条件を変えてみましょう。判定のみで、送信や予約はしません。",
+      "直前の返事は「今夜は海を見に行こう」です。下書きを変えて、同じ文字が四つ以上続くところを探してみましょう。"
+    ],
+    "options": [
+      "A さん · 望遠鏡のレンズ",
+      "B さん · 夕食",
+      "元の発言が見つからない"
+    ],
+    "speakers": [
+      "A さん",
+      "B さん",
+      "C さん"
+    ],
+    "topics": [
+      "レンズ",
+      "夕食"
+    ],
+    "target": "C さんの引用先",
+    "words": "手作りのモデルを持ってきました",
+    "mix": "両方を試す",
+    "both": "手作りのモデルとソフトウェアのモデル",
+    "terms": [
+      "モデル",
+      "手作り",
+      "ソフトウェア"
+    ],
+    "status": [
+      "返事を待つ人がいる",
+      "静かな時間帯",
+      "予約済み",
+      "受領確認が不明"
+    ],
+    "last": "今夜は海を見に行こう",
+    "draft": "今夜は海を見に行こう。星も見よう。",
+    "labels": [
+      "メッセージ",
+      "下書き",
+      "判定結果",
+      "実際の入力と出力を見る",
+      "初期状態に戻す",
+      "言語",
+      "プロジェクトのライセンス · 英語原文"
+    ],
+    "results": [
+      "話題は「{0}」。参加者は{1}です。",
+      "元の発言がありません。まず引用先を確認します。",
+      "情報不足のため、まだ話題を決めません。",
+      "興味のある例と一致。候補にし、発言するかは別に判断します。",
+      "興味のない例だけに一致。見送ります。",
+      "例が矛盾するか、根拠が足りません。要確認です。",
+      "再試行の前に受領状況を確認します。",
+      "予約済みなので今回は見送ります。",
+      "先に人に返信します。メモは後で確認します。",
+      "静かな時間帯です。行動を控えます。",
+      "候補にできます。ホストの確認が必要です。",
+      "「{0}」が重複しています。書き直すかは自分で決めてください。",
+      "指定した長さの重複はありません。",
+      "短い文を入力してもう一度お試しください。"
+    ],
+    "footer": "四つのプラグインはこのページ内で動作し、入力を送信しません。第二の役割は依頼を整えます。外部モデルとの接続は任意です。",
+    "start": "オフラインで試す",
+    "help": "ダウンロードしたプロジェクトの `demo.html` をブラウザーで開き、上部で言語を選んでください。インストールもログインも不要です。",
+    "filetitle": "ファイル案内",
+    "banner": "DSH エージェントのツールと実践ノート",
+    "changelog": "許可を得たイラストと感想、三言語のオフライン体験、共通ファイルの案内を追加しました。プラグインの動作に変更はありません。"
+  }
+}

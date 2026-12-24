@@ -20,3 +20,9 @@
 - **媒体**　取帧设计参考了 [SAOS-3624 的项目](https://github.com/SAOS-3624/dsh-see-now)。视频流程曾使用 [ALTERSSSS 的插件](https://github.com/Alterssss/dsh-bili-whale)，其接口资料注明源自 [SocialSisterYi 及贡献者](https://github.com/SocialSisterYi/bilibili-API-collect)。所用资料的具体修订仍未确认。
 - **语言**　表达复核参考了 [Nozzi2455 的 fishtalk](https://github.com/Nozzi2455/fishtalk)。thawline 及贡献者维护的[词条项目](https://github.com/thawline/dsh-memewiki)也致谢了 in1t1a1。
 - **实验**　曾隔离测试 [ranxianglei 的 billion-context](https://github.com/ranxianglei/billion-context) 0.1.207。恢复文本后，仍未验证能否完成最终回答。详见[经验 L11](decisions/lessons.zh-CN.md)。
+
+## 关于这个小人
+
+兜帽小人是为本项目选用的 AI 生成插图。插图和配文署名「匿名」，感想以中文原文为准。首页的信另行授权。
+
+插图与配文经同意匿名展示，仅供 ChatFish 三语首页、离线试玩和随项目下载。其他用途需另行取得许可。 [文件导览](FILES.zh-CN.md)

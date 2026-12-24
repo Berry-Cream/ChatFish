@@ -20,3 +20,9 @@ Copyright © 2026 Berry-Cream。[ChatFish のライセンス](LICENSE)と [The S
 - **メディア**　フレーム選択では [SAOS-3624 の成果](https://github.com/SAOS-3624/dsh-see-now)を参考にしました。動画の処理には [ALTERSSSS のプラグイン](https://github.com/Alterssss/dsh-bili-whale)を使用しました。インターフェース資料の出典は [SocialSisterYi と貢献者のプロジェクト](https://github.com/SocialSisterYi/bilibili-API-collect)で、参照した資料の版は未確認です。
 - **言葉遣い**　表現の見直しには [Nozzi2455 の fishtalk](https://github.com/Nozzi2455/fishtalk) を参考にしました。thawline と貢献者による[用語集プロジェクト](https://github.com/thawline/dsh-memewiki)では in1t1a1 にも謝辞を寄せています。
 - **実験**　[ranxianglei の billion-context](https://github.com/ranxianglei/billion-context) 0.1.207 を隔離環境で試しました。テキストは復元できましたが、最終回答の完成までは確認できませんでした。[教訓 L11](decisions/lessons.ja.md) を参照してください。
+
+## この子のこと
+
+フードの子は本プロジェクトで選んだ AI 生成イラストです。イラストと感想の名義は「匿名」です。感想は中国語が原文です。トップページの手紙は別途許可を得ています。
+
+イラストと添えられた感想は、同意を得て匿名で掲載しています。用途は ChatFish の三言語のトップページ、オフライン体験、プロジェクトと一緒のダウンロードに限ります。その他の用途には別途許可が必要です。 [ファイル案内](FILES.ja.md)

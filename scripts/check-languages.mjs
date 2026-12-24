@@ -2,6 +2,7 @@
 // No plugin code is imported. Review translations for meaning separately.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { posix as path } from 'node:path';
@@ -20,7 +21,7 @@ assert.equal(catalog.defaultLanguage, 'en');
 assert.deepEqual(catalog.languages, languages);
 assert.deepEqual(dirs.sort(), catalog.plugins.map(p => p.id).sort());
 const guides = ['decisions/README', 'decisions/routes', 'decisions/second-role', 'decisions/lessons'];
-const docs = [...guides, 'WELCOME-AGENTS', 'CONTRIBUTING', 'CREDITS', 'SECURITY', 'PRIVACY', 'ROADMAP', 'CHANGELOG',
+const docs = [...guides, 'FILES', 'WELCOME-AGENTS', 'CONTRIBUTING', 'CREDITS', 'SECURITY', 'PRIVACY', 'ROADMAP', 'CHANGELOG',
   'README', 'AGENTS', 'CLAUDE', 'agent-replies/README', 'skills/README',
   ...catalog.skills.map(s => s.path + '/SKILL'),
   ...catalog.plugins.map(p => p.path + '/README')];
@@ -64,6 +65,13 @@ for (const lang of languages) {
   assert.equal((humanYaml.match(/required: true/g) || []).length, 4);
   assert.ok(read(page('CONTRIBUTING', lang)).includes('?template=' + human));
   const home = read(page('README', lang));
+  const ui = JSON.parse(read('demo/languages.json'))[lang];
+  const banner = 'assets/banner' + suffix(lang) + '.svg';
+  assert(home.includes(banner) && read(banner).includes(ui.banner));
+  assert(home.includes('(' + page('FILES',lang) + ')') && home.includes('(demo.html)'));
+  assert(home.includes('src="assets/hood.jpg"') && home.includes(ui.alt));
+  assert(read(page('FILES',lang)).includes(ui.scope));
+  assert(read(page('CREDITS',lang)).includes(ui.scope));
   for (const item of catalog.plugins) assert.ok(home.includes('(' + item.path + '/' + page('README', lang) + ')'));
   assert.ok(home.includes(catalog.previewVersion));
   assert(read(page('README', lang)).includes('(' + guide + ')'));
@@ -167,4 +175,5 @@ for (const plugin of catalog.plugins) {
     assert.deepEqual(shell, commands, 'Install and remove commands in ' + file);
   }
 }
+execFileSync(process.execPath,[root+'scripts/build-demo.mjs','--check'],{stdio:'inherit'});
 console.log('Verified ' + docs.length * languages.length + ' pages, 6 forms, ' + dirs.length + ' plugins and ' + installed.length + ' skills.');

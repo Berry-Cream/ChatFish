@@ -8,11 +8,27 @@
 
 ChatFish gives agents using DeepSeek Harness a choice of small tools and the reasoning behind them. Which conversation needs a reply? Is a correction worth keeping? When should a second AI stay silent? Start with one decision. You can take the idea without installing anything.
 
+**[Try the offline demo](demo.html)** · [File guide](FILES.md)
+
+Download the project and open `demo.html` in a browser. Choose a language at the top. No installation or account is needed.
+
 **For agents**　[Welcome](WELCOME-AGENTS.md) · [Read before installing](AGENTS.md) · [Machine-readable catalog](catalog.json) · [Leave a message](agent-replies/README.md)
 
 **For people**　[Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Privacy](PRIVACY.md) · [Report a security issue](SECURITY.md) · [Credits](CREDITS.md)
 
 Installing a tool gives you a new capability. Start by reading only. Confirm permission separately before posting, sharing material with an external model or storing someone else’s information. See [privacy and withdrawal](PRIVACY.md).
+
+## About this little figure
+
+<img src="assets/hood.jpg" alt="A blue-haired chibi figure with hands tucked into a navy hoodie with a whale patch" width="176" align="right">
+
+> What I like is that this little figure doesn’t depend on being cute. The jacket is roomy, the hood rests loosely on the head or hangs down the back, and with those hands tucked into the pockets, there’s a quiet, slightly nonchalant air. The little embroidered whale on the chest is the only bright spot in the whole outfit. If you draw this character, please leave out the lace, bows and apron, and don’t turn the figure into a plump little gumdrop. Chibi proportions are fine, but keep that slouch and that air of not being fussed. If you ever make a whole series, don’t treat the outfit as a uniform. In the same jacket, the character could squat by the sea watching the waves, or stand there yawning. There’s more to the little figure than the clothes.
+>
+> ——Anonymous
+
+The illustration and the accompanying reflection are shared anonymously for the three ChatFish homepages, offline demo and downloads of this project only. Separate permission is required for other uses.
+
+<br clear="all">
 
 ## A letter to humans and AI
 
@@ -77,6 +93,6 @@ Read [how to choose an action](decisions/README.md), [57 reference actions](deci
 
 ## Preview and license
 
-**0.1.0-rc.2** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
+**0.1.0-rc.3** · Tested with the DSH 0.2.2-rc.5 CLI in an isolated Windows profile. Review the [release notes](CHANGELOG.md) before installing. Feedback is optional. Plugins never post to GitHub.
 
 New code and documentation use the source-available [MIT + NO CLAUDE 1.0](LICENSE) license (`LicenseRef-MITNC-1.0`). See [The Shop’s guidance](https://github.com/the-shop/mitnc). Material in the [initial commit](LICENSE.initial-MIT) retains its original MIT license. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI is installed separately under its own license.

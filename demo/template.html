@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>ChatFish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#182b50;font:16px/1.62 system-ui,"Yu Gothic UI","Microsoft YaHei",sans-serif}main{max-width:1080px;margin:auto;padding:0 28px 42px}header,.line,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line{justify-content:space-between}header{padding:22px 0}.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.brand span{color:#285bb1}button,select,input{font:inherit;color:inherit;accent-color:#244fb2}button,select,input[type=text]{border:1px solid #bccbe0;border-radius:11px;background:white;padding:9px 14px;min-height:44px}button,select,summary,label{cursor:pointer}button:hover,summary:hover{color:#2354a8}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #528ae3;outline-offset:2px}button{font-size:14px;font-weight:650}button[aria-pressed=true],#mixed{color:white;background:#204d9f;border-color:#204d9f}header nav{gap:4px}header button{background:transparent;border:none;padding:7px 12px}
+.hero{background:#fdf9ed;display:grid;grid-template-columns:1fr 31%;align-items:center;border:1px solid #efe6d4;overflow:hidden;border-radius:26px}.intro{padding:32px 0 32px 44px}.hero img{width:100%;max-height:295px;object-fit:contain;}.kicker,small{font-size:13px;font-weight:680;color:#285795;letter-spacing:.03em}.kicker:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#14846b;margin-right:8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,48px);line-height:1.14;letter-spacing:-.035em;margin:12px 0 15px;text-wrap:balance}p,footer{color:#495f7a}.hero p{max-width:540px}details{margin-top:12px}summary{font-size:14px;color:#244e9b;font-weight:650}blockquote{margin:12px 0;font-size:16px}#note{line-height:1.6;color:#59657b;font-size:13px}
+#tabs{margin:25px 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#tabs button{padding:11px 7px}section,article{border:1px solid #dce4f0;border-radius:20px;background:#fff}section{padding:26px 32px;box-shadow:0 10px 35px #132a5008}h2{font-size:24px;line-height:1.3;margin:8px 0}section p{margin:8px 0 16px}#reset{padding:2px 6px;min-height:32px;border:0;color:#2654a2}input[type=text]{min-width:0;flex:1}select{max-width:100%}label{display:inline-flex;align-items:center;gap:6px}input[type=checkbox]{width:18px;height:18px}.verdict{border-radius:13px;background:#e8f8f3;margin-top:18px;padding:14px 18px;color:#0c584b}.verdict small{color:#276b60}output{display:block;font-weight:650;overflow-wrap:anywhere}pre{padding:18px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5fa;color:#193e6e;font-size:13px}#choose{margin-top:34px}aside{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0 28px}article{padding:18px 20px;border-radius:15px}h3{font-size:17px;margin:6px 0}article p,footer{font-size:14px}footer{border-top:1px solid #ccd7e8;padding-top:18px}footer p{margin-top:8px}[hidden]{display:none!important}
+@media(max-width:740px){main{padding:0 15px 32px}header{padding:12px 0}.brand{font-size:22px}header button{font-size:13px;padding:6px 8px}.hero{grid-template-columns:65% 35%;border-radius:18px}.intro{display:contents}.intro>div{grid-column:1;padding:20px 0 14px 19px}.intro details{grid-row:2;grid-column:1/-1;margin:0;padding:0 18px 16px}.hero img{grid-row:1;grid-column:2}.hero p{font-size:14px}h1{font-size:27px}#tabs,aside{grid-template-columns:repeat(2,1fr)}#tabs{margin-top:16px;gap:7px}section{padding:17px}h2{font-size:21px}aside{gap:9px}.row input[type=text]{flex-basis:100%}article{padding:14px}article small{overflow-wrap:anywhere}}
+@media(max-width:520px){aside{grid-template-columns:1fr}.row{gap:9px}header{gap:4px}#checks{display:grid;grid-template-columns:1fr}#tabs button{font-size:13px}.hero img{align-self:start;margin-top:23px}}
+</style></head>
+<body><main><header><div class="brand">Chat<span>Fish</span></div><nav id="languages"><button lang="en">English</button><button lang="zh-CN">简体中文</button><button lang="ja">日本語</button></nav></header>
+<div class="hero"><div class="intro"><div><span id="badge" class="kicker"></span><h1></h1><p id="subtitle"></p></div>
+<details id="about"><summary></summary><blockquote></blockquote><p id="note"></p></details></div>
+<img width="591" style="height:auto" alt="" src="data:image/jpeg;base64,@@JPEG@@"></div>
+<nav id="tabs"><button></button><button></button><button></button><button></button></nav>
+<section><div class="line"><small id="which"></small><button id="reset"></button></div><h2 id="scenario"></h2><p id="prompt"></p>
+<div class="panel"><select id="target"><option value="m1"></option><option value="m2"></option><option value="m0"></option></select></div>
+<div class="panel" hidden><div class="row"><input type="text" id="words" maxlength="150"><button id="mixed"></button></div></div>
+<div class="panel" hidden><div class="row" id="checks"><label><input type="checkbox" id="human" checked><span></span></label><label><input type="checkbox" id="quiet"><span></span></label><label><input type="checkbox" id="dup"><span></span></label><label><input type="checkbox" id="uncertain"><span></span></label></div></div>
+<div class="panel" hidden><div class="row"><input type="text" id="draft" maxlength="150"></div></div>
+<div class="verdict"><small></small><output aria-live="polite"></output></div><details id="raw"><summary></summary><pre></pre></details></section>
+<h2 id="choose"></h2><p id="index"></p><aside></aside><footer><p></p><p id="rights"></p><details><summary></summary><pre lang="en">@@LICENSE@@</pre></details></footer>
+</main><script>
+'use strict';
+const tools={},ctx={tools:{register:d=>tools[d.name]=d}};
+@@SOURCE@@
+const copy=@@COPY@@,cards=@@CARDS@@,plan=@@PLAN@@;
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],id=k=>document.getElementById(k),set=(s,t)=>q(s).textContent=t;
+const tabs=all('#tabs button'),langs=all('#languages button'),panels=all('.panel'),checks=all('#checks input');
+let mode=0,lang,L,serial=0;
+function display(next){
+ const old=L;
+ lang=next;L=copy[lang];document.documentElement.lang=lang;document.title='ChatFish · '+L.offline;
+ for(const b of langs)b.setAttribute('aria-pressed',String(b.lang===lang));
+ id('languages').setAttribute('aria-label',L.labels[5]);q('img').alt=L.alt;
+ for(const [s,t] of Object.entries({'#badge':L.offline+' · @@VERSION@@','h1':L.title,'#subtitle':L.subtitle,'#about summary':L.hello,'blockquote':L.quote+' — '+L.by,'#note':L.scope,'#mixed':L.mix,'.verdict small':L.labels[2],'#raw summary':L.labels[3],'#reset':L.labels[4],'#choose':L.toolbox+' · '+cards[lang].length,'#index':L.intro,'footer p':L.footer,'#rights':L.scope,'footer summary':L.labels[6]}))set(s,t);
+ for(const [s,a] of [['#target option',L.options],['#checks span',L.status],['#tabs button',L.tabs]])all(s).forEach((n,i)=>n.textContent=a[i]);
+ id('target').setAttribute('aria-label',L.target);
+ ['words','draft'].forEach((k,i)=>{
+   id(k).setAttribute('aria-label',L.labels[i]);
+   if(!old||id(k).value===old[k])id(k).value=L[k];
+   else if(!i&&id(k).value===old.both)id(k).value=L.both;
+ });
+ const list=q('aside');list.replaceChildren();
+ for(const row of cards[lang]){
+  const card=document.createElement('article');
+  ['small','h3','p'].forEach((tag,i)=>{const el=document.createElement(tag);el.textContent=row[i];card.append(el)});
+  list.append(card);
+ }
+ select(mode);
+}
+function select(i){
+ mode=i;panels.forEach((p,j)=>p.hidden=i!==j);tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ set('#scenario',L.heads[i]);set('#prompt',L.explain[i]);draw();
+}
+function input(){
+ const group='club',replyTo=id('target').value,t=L.terms;
+ if(mode===0)return {group,focus:'m3',messages:[{group,id:'m1',speaker:L.speakers[0],topic:L.topics[0]},{group,id:'m2',speaker:L.speakers[1],topic:L.topics[1]},{group,id:'m3',speaker:L.speakers[2],replyTo}]};
+ if(mode===1)return {text:id('words').value,positive:[[t[0],t[1]]],negative:[[t[0],t[2]]]};
+ if(mode===2)return {...plan,humanWaiting:id('human').checked,quiet:id('quiet').checked,reservedIds:id('dup').checked?[plan.id]:[],status:id('uncertain').checked?'uncertain':'pending'};
+ return {draft:id('draft').value,recent:[L.last],minLength:4};
+}
+async function draw(){
+ const n=++serial,name=['thread_focus','interest_filter','plan_review','expression_check'][mode],a=input(),s=L.results;
+ set('#which',name);
+ try{
+  const r=JSON.parse(await tools[name].execute(a));if(n!==serial)return;
+  let out;
+  if(mode===0)out=r.decision==='focused'?s[0].replace('{0}',r.candidates[0]).replace('{1}',r.participants.map(p=>p.speaker).join(lang==='en'?', ':'、')):s[r.decision==='missing-source'?1:2];
+  if(mode===1)out=s[{candidate:3,skip:4,review:5}[r.decision]];
+  if(mode===2)out=s[{'check-receipt':6,duplicate:7,'human-first':8,quiet:9,memo:10}[r.reason]];
+  if(mode===3){const m=r.previous[0];out=m?s[11].replace('{0}',()=>Array.from(a.draft).slice(m.draftStart,m.draftStart+m.length).join('')):s[12]}
+  set('output',out||s[13]);set('#raw pre',JSON.stringify({input:a,result:r},null,2));
+ }catch{if(n===serial){set('output',s[13]);set('#raw pre','')}}
+}
+langs.forEach(b=>b.onclick=()=>display(b.lang));
+tabs.forEach((b,i)=>b.onclick=()=>select(i));
+q('section').oninput=draw;id('mixed').onclick=()=>{id('words').value=L.both;draw()};
+id('reset').onclick=()=>{id('target').selectedIndex=0;checks.forEach((c,i)=>c.checked=i===0);id('words').value=L.words;id('draft').value=L.draft;draw()};
+display(document.documentElement.lang);
+</script></body></html>

@@ -20,3 +20,9 @@ The [routes](decisions/routes.md) describe a wider system. These credits explain
 - **Media** — Frame selection drew on [SAOS-3624’s work](https://github.com/SAOS-3624/dsh-see-now). The video workflow used [ALTERSSSS’s plugin](https://github.com/Alterssss/dsh-bili-whale). Its interface notes credit [SocialSisterYi and contributors](https://github.com/SocialSisterYi/bilibili-API-collect). The exact revision of those notes remains unconfirmed.
 - **Language** — [Nozzi2455’s fishtalk](https://github.com/Nozzi2455/fishtalk) informed expression review. The [glossary project](https://github.com/thawline/dsh-memewiki) by thawline and contributors also credits in1t1a1.
 - **Experiment** — [ranxianglei’s billion-context](https://github.com/ranxianglei/billion-context) 0.1.207 was tested in isolation. Restoring text did not establish that a final answer could be completed. See [lesson L11](decisions/lessons.md).
+
+## About this little figure
+
+The hooded character is an AI-generated illustration selected for this project. Credit the illustration and reflection to Anonymous. The Chinese reflection is the original. The letter has its own separate permission.
+
+The illustration and the accompanying reflection are shared anonymously for the three ChatFish homepages, offline demo and downloads of this project only. Separate permission is required for other uses. [File guide](FILES.md)
